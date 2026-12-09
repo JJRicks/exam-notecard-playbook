@@ -3,14 +3,16 @@
 % "Solid layout" part of docs/typesetting.md first. Rename this file to UnitN_Notecard_6x5.tex in the
 % user's notecard folder and build in place:  tectonic -X compile UnitN_Notecard_6x5.tex
 % After every edit:  python3 tools/check_scripts.py card.tex   and   python3 tools/solid_stats.py card.pdf
+% When the text is complete:  python3 tools/short_lines.py card.pdf --pitch=<pitch>   (fill or pull back each section's last line)
 \documentclass{article}
 % ---------- the knobs ----------
-\newcommand\bodysize{3.3}      % body type size (pt)
-\newcommand\nlines{115}        % text lines per column: sets the line pitch (pitch = (360pt - 2 edgemargin - 1em)/(nlines-1))
+\newcommand\bodysize{3.2}      % body type size (pt): 3.2 on the final-exam card (2026-12), 3.3 on Unit 3
+\newcommand\nlines{119}        % text lines per column: sets the line pitch (pitch = (360pt - 2 edgemargin - 1em)/(nlines-1)); 115 at 3.3 pt
+\newcommand\scriptratio{0.768} % first-level scripts as a fraction of the body. 0.768 x 3.2 = 0.745 x 3.3: scripts stay 2.25 PDF pt when the body shrinks
 \newcommand\sidemargin{0.3pt}  % left/right inset so edge glyphs are not clipped; top and bottom are 0
 \newcommand\edgemargin{0pt}    % safety inset on all four sides if a cut ever clips text (1pt costs about 5 lines: re-fit after)
 \newcommand\colgap{1.4pt}      % gap between columns, with a hairline rule down its middle
-\newcommand\stamplines{9}      % height of the STAMP HERE block, in text lines
+\newcommand\stamplines{0}      % height of a STAMP HERE block at the end, in text lines (9 on Unit 3); 0 = no block, the text fills the card
 \newdimen\insetLR \insetLR=\dimexpr\sidemargin+\edgemargin\relax
 \usepackage[paperwidth=6in,paperheight=5in,left=\insetLR,right=\insetLR,top=\edgemargin,bottom=\edgemargin,nohead,nofoot]{geometry}
 \usepackage{fontspec}
@@ -33,8 +35,8 @@
 \newdimen\em@body \em@body=\bodysize pt
 \newdimen\pitch \pitch=\dimexpr(360pt-2\dimexpr\edgemargin\relax-\em@body)/(\nlines-1)\relax
 \edef\pitchpt{\strip@pt\pitch}
-\edef\scriptsz{\strip@pt\dimexpr0.745\em@body\relax}   % first-level scripts (integral limits live here)
-\edef\sscriptsz{\strip@pt\dimexpr0.66\em@body\relax}
+\edef\scriptsz{\strip@pt\dimexpr\scriptratio\em@body\relax}   % first-level scripts (integral limits live here)
+\edef\sscriptsz{\strip@pt\dimexpr0.68\em@body\relax}
 \DeclareMathSizes{\bodysize}{\bodysize}{\scriptsz}{\sscriptsz}
 \makeatother
 
@@ -76,6 +78,8 @@
 \newcommand\J{{\smash{\int}}}                                             % integral sign alone
 \newcommand\II[1]{{\smash{\iint}}\subx{#1}}                               % double integral over a region
 \newcommand\III[1]{{\smash{\iiint}}\subx{#1}}                             % triple integral over a solid
+\newcommand\Ic{{\smash{\int}}\subx{C}}                                    % line integral along C
+\newcommand\Oc{{\smash{\oint}}\subx{C}}                                   % line integral around a closed curve C
 \newcommand\ev[2]{\suby{#1}\supy{#2}}                                     % evaluation limits: [F]\ev{a}{b}
 \newcommand\pr{{\smash{\raise0.30em\hbox{$\scriptstyle\prime$}}}}         % prime (math ' is mapped to this in the body)
 
@@ -90,6 +94,7 @@
   \vrule height0.76em depth0.20em width0pt\,#1\,}}}\ }                           % run-in section label, one line slot tall
 \newcommand\pt[1]{\textbf{{\symf ▸}#1}}       % problem type (run-in); follow it with a space or a colon
 \newcommand\ex{\textit{Ex}\ }                  % worked example
+\newcommand\exq[1]{\textit{Ex}\,\textbf{Q#1}\ } % worked example of a type that was on Quiz #1 (explain it in the legend)
 \newcommand\how{\textbf{How:}\ }
 \newcommand\warn{{\symf ⚠}}                    % pitfall
 \newcommand\shc{{\symf ★}}                      % shortcut / extra
@@ -99,6 +104,11 @@
 \newcommand\pd{\partial}
 \newcommand\gr{\nabla}
 \newcommand\av{\symup{avg}}
+\newcommand\dv{\symup{div}\,}
+\newcommand\cu{\symup{curl}\,}
+\newcommand\xb{\bar x}
+\newcommand\yb{\bar y}
+\newcommand\zb{\bar z}
 
 \begin{document}
 \fontsize{\bodysize}{\pitchpt}\selectfont
@@ -130,11 +140,14 @@ A gray tag points at the allowed equation sheet and stands in for the formula: r
 \pt{Algebra.} Two linear equations: add or subtract a multiple of one to kill a variable, then back-substitute; or Cramer: $ax+by=p$, $cx+dy=q$ \then\ $x=(pd-bq)/(ad-bc)$, $y=(aq-pc)/(ad-bc)$. Quadratic formula $x=(-b\pm\rt(b^2-4ac))/(2a)$; parabola vertex $x=-b/(2a)$. Complete the square: $x^2+bx=(x+b/2)^2-b^2/4$. $(a\pm b)^2=a^2\pm2ab+b^2$; $(a+b)^3=a^3+3a^2b+3ab^2+b^3$. Roots: $\rt(a^2b)=a\rt b$ ($\rt1160=2\rt290$); rationalize $a/\rt b=a\rt b/b$. Vectors: length, unit vector, dot product \sh{4L11}\,\sh{4L12}\,\sh{4L16}. Logs: $\ln1=0$, $\ln e=1$, $e\cx(\ln a)=a$, $e\cx(2\ln3)=9$, $\ln a-\ln b=\ln(a/b)$.
 \pt{Answer checks.} Direction vector really length 1? Gradient evaluated before the dot product? Implicit: minus sign, right letter on the bottom? $D$ checked at every critical point? Every Lagrange branch, plus the interior for a filled region? Inner limits use only outer variables, lower below upper? Extra $r$ or $\rho^2\sin\phi$ included exactly once? Average divided by the area or volume? Area and volume positive? Exact form ($\pi$, radicals) and radians? Did they ask for a point, a value or a vector? Inner integral done first? Trig values at the limits right?
 
+% Optional stamp block. With \stamplines{0} there is none: add text until column 4 has under one line free and the PDF is still 1 page.
+\ifnum\stamplines>0
 \vfill
 % hollow letters: white fill + black stroke (change [1] to e.g. [0.85] for a light gray fill)
 \noindent\hfil\resizebox{!}{\dimexpr\stamplines\pitch-3.4pt\relax}{\vbox{\special{pdf:bc [1] [0]}\stampf\fontsize{20}{20}\selectfont
   \baselineskip=0pt \lineskiplimit=0pt \lineskip=2.6pt
   \halign{\hfil#\hfil\cr STAMP\cr HERE\cr}\special{pdf:ec}}}\hfil\par\kern1pt
+\fi
 
 \end{multicols*}
 \end{document}

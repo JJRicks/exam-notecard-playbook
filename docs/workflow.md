@@ -168,3 +168,27 @@ Column 4 must show at least `\stamplines` lines free. One more line per column i
    Shortcuts and one-line rules are where the conditions go missing. Reread each ★ asking "always?" before the reviewer has to.
 
 **Deliver** as in step 10. The offsets are the same: 90 pt in x and 216 pt in y between a word on the card and on the letter sheet.
+
+## Final-exam card: what differed (2026-12-08)
+
+Same steps as the solid layout above. The differences, in the order they came up:
+
+**Brief.** The user dropped the stamp block and asked for slightly smaller type. Both are now the template's defaults (`\stamplines{0}`, 3.2 pt). Scope came from the reference folder (Lessons 28 to 36); the hand-over message said so in one line, in case the exam covers more.
+
+**Sheet.** Diff it against the previous copy before reading it (command in [equation-sheet-map.md](equation-sheet-map.md)). Only page 8 had changed, and it had changed completely.
+
+**Reading.** Order that worked: sheet as images, lesson text, quiz text (plain `pdftotext`, no `-layout`), then the user's notes as page images. Crop single lesson problems as images wherever the text looked wrong. About 25 minutes.
+
+**Verify before writing.** One sympy script, 260 checks before the first line of the card was typed, 303 by the end. `examples/final/verify_examples.py`.
+
+**Write, then fill.** The first complete draft left 53 lines free at 3.2 : 119. They went, in this order, to: variants the lessons did not work (flux through a graph, curved surface area, a non-constant divergence, a region between curves, a polar plate, a path given by its end points), then shortcuts from the user's notes, then the section-final lines (`tools/short_lines.py`). Verify each addition in the same script before typing it.
+
+**Fit.** No stamp, so the target is one page with column 4 at 0.3 lines blank:
+
+```bash
+tools/solid_fit.sh Final_Notecard_6x5.tex 3.2:118 3.2:119 3.15:121
+python3 tools/short_lines.py out/Final_Notecard_6x5.pdf --pitch=3.0237
+```
+
+**Proof.** All four passes, with the second reader started the moment the text was complete and the tiles, print sheets and these notes done while it ran.
+

@@ -6,6 +6,10 @@ third of a line (that is just the descender room below the last baseline). The f
 column 4 ignores the STAMP HERE block: it must be at least \\stamplines, or the stamp will
 sit on top of the last lines of text (nothing in this layout can shrink to make room).
 
+A card without a stamp block (\\stamplines{0}) is full when column 4 shows under 1.3 lines
+blank. If the text is too long it runs on to a second page: the report then says by how
+many lines.
+
 Usage: python3 solid_stats.py card.pdf [--pitch=3.1289] [--columns]
 """
 import collections
@@ -54,6 +58,19 @@ def column_report(path, pitch):
             continue
         blank = height - max(cols[c])
         out.append(f'column {c + 1}: blank {blank:5.1f} pt = {blank / pitch:4.1f} lines')
+    if pages > 1:
+        # text that did not fit: count the line slots used on the later pages
+        over = 0
+        for page_no in range(2, pages + 1):
+            more = subprocess.run(['pdftotext', '-f', str(page_no), '-l', str(page_no), '-bbox', path, '-'],
+                                  capture_output=True, text=True, check=True).stdout
+            used = collections.defaultdict(float)
+            for x, y, word in re.findall(pattern, more):
+                if word not in IGNORE:
+                    c = min(int(float(x) / (width / COLUMNS)), COLUMNS - 1)
+                    used[c] = max(used[c], float(y))
+            over += sum(round(v / (pitch * 72 / 72.27)) for v in used.values())
+        out.append(f'OVERFULL: about {over} lines ran on to page 2 or later')
     return out
 
 

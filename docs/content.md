@@ -121,3 +121,69 @@ No quiz covered L23 to L27, so those sections lean on the lesson examples and th
 ### Shortcuts worth reusing in Unit 4 and the final
 
 Linear `f` on a circle: `±R√(a²+b²)`. Tetrahedron under a plane: `abc/6`. Linear function over a triangle: its value at the centroid. Product integrand with number limits: multiply single integrals. Corner tetrahedron: `∭ x^p y^q z^s = p! q! s! / (p+q+s+3)!`. One rose petal: `πa²/(4n)`. Integrand without `z`: multiply by the stick length.
+
+## Final exam (Lessons 28 to 36, 2026-12-08)
+
+### What the user asked for this time
+
+- "Let's take all the learnings from the last card and pour them into this one for the final exam."
+- "Question types and variants which appear in the quizzes tend to appear on the exams, but i wanna make sure we can cover as many example variants from the lessons as we can as well. Worked examples, shortcuts."
+- "Last time, the shortcuts and worked examples combined with the references to the equation sheet and plain language explanations of what and how were really successful."
+- The stamp block "was only something put in as a placeholder because one time we had blank space. Not needed anymore really—that is, if we can cram extra information in by ditching it."
+- Smaller type "just a tiny bit", "maximum space usage". See [typesetting.md](typesetting.md).
+
+### How that changed the entries
+
+The structure is the Unit 3 one, which the user called "literally perfect": a section per lesson, an entry per problem type, and in each entry the plain-language meaning, the tag with every letter explained, the steps, then examples and shortcuts. Two things are new.
+
+**Every source problem is an example.** All 22 quiz questions and all the lesson examples and practice problems (about 80) are on the card, each with its answer and the one or two steps that decide it. Quiz ones are marked:
+
+```latex
+\exq7 $f=3x-9$, $C$: $x=t$, $y=3t-9$, $-4\le t\le2$: $\vb r'=\ip{1,3}$, speed $\rt10$ \then\ ...
+```
+
+One-step problems (classify a field, could it be conservative, divergence at a point) are run together, several to a line.
+
+**A shortcut sits next to the example it shortens, and is checked against it.** The pattern is example by the lesson's method, then ★ shortcut, then the same number with a ✓:
+
+```latex
+... $=\I{1}{2}(2x-15/2)\,dx=3-15/2=-9/2$. \shc Rectangle and an integrand without squares ...:
+value at the CENTER × area: at $(3/2,-1/2)$: $(3+1/2-8)(1)=-9/2$ \ok.
+```
+
+Counts on the shipped card: 58 problem-type entries, 123 worked examples (25 of them marked as quiz types), 36 ★, 21 ⚠, all 29 formulas of the sheet's Unit 4 page tagged at least once, 44,937 characters.
+
+### Sources, and what each was good for
+
+| Source | Use |
+|---|---|
+| Lessons 28 to 36 (PDF) | Scope and every problem statement. Guided notes: examples blank, practice answers given. `pdftotext` drops exponents inside exponents; crop the problem as an image when the text looks odd |
+| Quiz 7 and Quiz 8 (Knewton, with explanations) | The 22 question types and the answer-box formats ("set up" questions want limits and integrand only). `pdftotext` without `-layout` reads in order well enough to take every question and answer from the text. Both scored 100%, so no misses to record |
+| "Notecard Gold" PDF (AI summary of the user's study sessions) | The shortcuts that had worked in homework: midpoint rule on boxes, centroid rule on triangles, flatten the dome, constant divergence × volume, power-density center of mass, close and subtract. Its formulas are inline images, so read the pages as PNGs at 100 DPI |
+| Equation sheet | Tags. Page 8 had changed since Exam 3 |
+
+Lesson 36 had no quiz, so its section leans on the lesson and on Gold's homework problems.
+
+### Scope
+
+The folder held Lessons 28 to 36 only, so the card covers only them, and the hand-over message said so. Earlier-unit skills that these lessons use (limits of double and triple integrals, polar and spherical volume elements, cross product, parametrizing curves) are in the toolkit with their sheet tags.
+
+### Source errors found
+
+- Lesson 30, practice 1: the key prints 9 for `∫ −24x²yz dx − 5z dy − 8xy dz` along `⟨t, t², t³⟩`, `0 ≤ t ≤ 1`. It is −9. The card gives −9 and says the key's minus sign is missing.
+- Lesson 28, practice 1 asks for "the moment of inertia I_y about the x-axis". `I_y` is about the y-axis, and the key's value is `I_y`.
+- Lesson 35, example 2 gives a triangle by its vertices and no direction of travel. The card gives 45/2 for the order listed (counterclockwise seen from above) and says the reverse is −45/2.
+- The sheet: 8L2 has no `dA`, 8L12 has `r` for `R`, 8R14 has an unmatched bracket, and 8L13 uses `n(t)` without defining it.
+- Lesson 34 calls `⟨u cos v, u sin v, u²⟩` an elliptic paraboloid. It is a circular one; the elliptic examples need the `a`, `b` factors, which the card gives.
+
+### Shortcuts on this card, by how often they paid
+
+- **Constant integrand × size.** Green with constant `Q_x − P_y` or `P_x + Q_y`: times the area. Divergence theorem with constant divergence: times the volume. Seven of the source problems fall to it.
+- **Center or centroid.** Rectangle or box, integrand with no squared letter: value at the center × size. Triangle, linear integrand: value at the centroid × area.
+- **Flatten the dome** (Stokes): replace the surface by the flat disk with the same edge; only `Q_x − P_y` is needed. All four "surface integral of a curl" problems are one line this way.
+- **Product density on a rectangle.** `ρ = k x^p y^q` on `[0, a] × [0, b]`: `x̄ = a(p+1)/(p+2)`. Linear density on a box: `x̄` = center + coefficient × side²/(12 ρ_center).
+- **Conservative first.** Check `P_y = Q_x` before parametrizing; then end minus start.
+- **Straight path.** A linear `f` along a segment: average of the end values × length. Components of the form `a t² + b`: the path is a segment, so its length is the distance between the ends (needs `t ≥ 0`).
+- **Cross products to copy.** Cylinder `⟨R cos u, R sin u, 0⟩`, graph `⟨−g_x, −g_y, 1⟩`, sphere `R sin φ ⟨x, y, z⟩`, flat piece `⟨0, 0, x_u y_v − x_v y_u⟩`.
+- **Potential by union.** Integrate each component in its own variable and write each different term once.
+
