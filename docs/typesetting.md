@@ -252,7 +252,7 @@ The user asked for type "even further down just a tiny bit", "maximum space usag
 | Math | 3.02 PDF pt | 2.93 PDF pt |
 | Scripts | 2.25 PDF pt (0.745 of the body) | 2.25 PDF pt (0.768 of the body) |
 | Stamp block | 9 lines | none |
-| Characters (pdftotext, with spaces) | 40,736 | 44,928 |
+| Characters (pdftotext, with spaces) | 40,736 | 44,851 |
 
 ### `\scriptratio`: shrink the body, keep the scripts
 
@@ -264,13 +264,13 @@ For the shipped text, from `tools/solid_fit.sh`:
 
 | Size : lines | Pitch | Ratio | Result |
 |---|---|---|---|
-| 3.3 : 115 (the Unit 3 setting) | 3.129 | 0.948 | 29 lines too long |
-| 3.25 : 117 | 3.075 | 0.946 | 13 lines too long |
-| 3.2 : 118 | 3.050 | 0.953 | 3 lines too long |
+| 3.3 : 115 (the Unit 3 setting) | 3.129 | 0.948 | 35 lines too long |
+| 3.25 : 117 | 3.075 | 0.946 | 16 lines too long |
+| 3.2 : 118 | 3.050 | 0.953 | 4 lines too long |
 | 3.2 : 119 | 3.024 | 0.945 | full to the last line (shipped) |
-| 3.15 : 121 | 2.974 | 0.944 | 16 lines free |
+| 3.15 : 121 | 2.974 | 0.944 | 13 lines free |
 
-Going from 3.3 : 115 with a 9-line stamp to 3.2 : 119 without one bought about 4,200 characters: 16 more lines from the pitch, 9 from the stamp, and 3% more characters per line.
+Going from 3.3 : 115 with a 9-line stamp to 3.2 : 119 without one bought about 4,100 characters: 16 more lines from the pitch, 9 from the stamp, and 3% more characters per line.
 
 ### No stamp block
 
@@ -280,7 +280,7 @@ Going from 3.3 : 115 with a 9-line stamp to 3.2 : 119 without one bought about 4
 
 `tools/short_lines.py card.pdf --pitch=3.0237` lists every line that is not full width. On a finished card those are only the last lines of sections. Two uses:
 
-- A line under about 25% full: trim that many characters from the end of the section and the whole line comes back. Shortening one phrase in the last L36 entry did that.
+- A line under about 25% full: trim that many characters from the section and the whole line comes back. Shortening one phrase in the last L36 entry did that. After the second reader's conditions made the card 4 lines too long, four such trims brought it back to one page without losing an example.
 - Anything else: add one short ⚠ or ★ that fits. Adding 33 characters in the middle of a section did not lengthen it, because the paragraph re-justified; adding at the end of a section is predictable, adding in the middle needs a rebuild to see.
 
 The first version of the tool grouped words by their bottom edge and split every line at its scripts. It now groups by line slot: `int(mid-height / pitch)`.

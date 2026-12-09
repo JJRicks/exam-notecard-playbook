@@ -151,7 +151,7 @@ One-step problems (classify a field, could it be conservative, divergence at a p
 value at the CENTER × area: at $(3/2,-1/2)$: $(3+1/2-8)(1)=-9/2$ \ok.
 ```
 
-Counts on the shipped card: 58 problem-type entries, 119 worked examples (23 of them marked as quiz types), 36 ★, 20 ⚠, all 29 formulas of the sheet's Unit 4 page tagged at least once, 44,928 characters.
+Counts on the shipped card: 58 problem-type entries, 120 worked examples (23 of them marked as quiz types), 33 ★, 19 ⚠, all 29 formulas of the sheet's Unit 4 page tagged at least once, 44,851 characters.
 
 ### Sources, and what each was good for
 
@@ -179,11 +179,13 @@ The folder held Lessons 28 to 36 only, so the card covers only them, and the han
 ### Shortcuts on this card, by how often they paid
 
 - **Constant integrand × size.** Green with constant `Q_x − P_y` or `P_x + Q_y`: times the area. Divergence theorem with constant divergence: times the volume. Seven of the source problems fall to it.
-- **Center or centroid.** Rectangle or box, integrand with no squared letter: value at the center × size. Triangle, linear integrand: value at the centroid × area.
-- **Flatten the dome** (Stokes): replace the surface by the flat disk with the same edge; only `Q_x − P_y` is needed. All four "surface integral of a curl" problems are one line this way.
+- **Center or centroid.** Rectangle or box with sides parallel to the axes, integrand with every letter to the first power at most (`xy` is fine): value at the center × size. Triangle, linear integrand: value at the centroid × area.
+- **Flatten the dome** (Stokes): replace the surface by the flat disk with the same edge; only `Q_x − P_y` is needed, with `z` set to the disk's height, and with the sign changed if the surface's normal points down. All four "surface integral of a curl" problems are one line this way.
 - **Product density on a rectangle.** `ρ = k x^p y^q` on `[0, a] × [0, b]`: `x̄ = a(p+1)/(p+2)`. Linear density on a box: `x̄` = center + coefficient × side²/(12 ρ_center).
 - **Conservative first.** Check `P_y = Q_x` before parametrizing; then end minus start.
 - **Straight path.** A linear `f` along a segment: average of the end values × length. Components of the form `a t² + b`: the path is a segment, so its length is the distance between the ends (needs `t ≥ 0`).
 - **Cross products to copy.** Cylinder `⟨R cos u, R sin u, 0⟩`, graph `⟨−g_x, −g_y, 1⟩`, sphere `R sin φ ⟨x, y, z⟩`, flat piece `⟨0, 0, x_u y_v − x_v y_u⟩`.
-- **Potential by union.** Integrate each component in its own variable and write each different term once.
+- **Potential by union.** Integrate each component in its own variable and write each different term once, then check `∇f = F`.
+
+Every one of these has a condition. The second reader's list of the ones first written without it is in [workflow.md](workflow.md).
 

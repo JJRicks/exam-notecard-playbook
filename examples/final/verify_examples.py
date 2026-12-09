@@ -437,4 +437,30 @@ check('tri formula 1', trg(1), aa * bb / 2); check('tri formula x', trg(x), aa *
 check('tri formula x^2 y', trg(x ** 2 * y), aa ** 3 * bb ** 2 * 2 / sp.factorial(5))
 check('odd over disk', integrate(integrate(r * sin(th) * r, (r, 0, 4)), (th, 0, 2 * pi)), 0)
 
+
+# conditions added after the second reader's report
+# Stokes orientation: bowl below its edge, outward normal points down: ccw line integral times -1
+Fb = [-3 * z, x, 3 * y]
+bowl = [3 * sin(u) * cos(v), 3 * sin(u) * sin(v), 3 * cos(u)]       # u = phi from pi/2 to pi, v = theta; t_u x t_v is outward
+nb = surf_normal(bowl); cb = curl(Fb)
+subb = dict(zip((x, y, z), bowl))
+check('bowl outward curl flux', integrate(integrate(simplify(sum(sp.sympify(a).subs(subb) * b for a, b in zip(cb, nb))), (u, pi / 2, pi)), (v, 0, 2 * pi)), -9 * pi)
+check('bowl ccw line integral', work(Fb, [3 * cos(t), 3 * sin(t), 0], 0, 2 * pi), 9 * pi)
+# flatten: put the disk's height into Q_x - P_y first
+Ff = [-y * z, x * z, 0]
+check('flatten needs z', curl(Ff)[2], 2 * z)
+check('flatten with z=-3', work(Ff, [2 * cos(t), 2 * sin(t), -3], 0, 2 * pi), (2 * (-3)) * pi * 4)
+# the one-term guess can fail on a conservative field whose potential has a part without x
+vcheck('one-term caveat field is conservative', curl([-7 * y, -7 * x, -6 / z ** 2]), [0, 0, 0])
+check('one-term caveat guess misses', diff(-7 * x * y, z) == -6 / z ** 2, False)
+# t^2 paths double back if t changes sign
+check('t^2 path crossing 0', line_scalar(sp.Integer(1), [2 * t ** 2 - 8, 6 * t ** 2 - 6, 5], -1, 0) + line_scalar(sp.Integer(1), [2 * t ** 2 - 8, 6 * t ** 2 - 6, 5], 0, 2), 10 * sqrt(10))
+# a product uv is not a flat piece
+check('uv is not flat', surf_normal([v, u, u * v]) == [u, v, -1], True)
+# a rectangle turned 45 degrees breaks the centre rule (why "sides parallel to the axes"): exact 1, centre value x area = 3/4
+ss, tt2 = symbols('ss tt2')
+rot = ((ss - tt2) / sqrt(2)) * ((ss + tt2) / sqrt(2))            # the integrand xy on the turned 2-by-1 rectangle
+check('rotated rectangle exact', integrate(integrate(rot, (ss, 0, 2)), (tt2, 0, 1)), 1)
+check('rotated rectangle centre rule', rot.subs({ss: 1, tt2: sp.Rational(1, 2)}) * 2, sp.Rational(3, 4))
+
 print(f'{ok} OK, {bad} BAD')
