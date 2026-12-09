@@ -1,6 +1,6 @@
 #!/bin/bash
 # Crop a zero-margin 6x5 notecard into per-column tiles for proofing. Needs only poppler.
-# 700 DPI and 5 rows gives 20 tiles in which 3.3 pt type is comfortable to read.
+# 700 DPI and 5 rows gives 20 tiles in which 3.3 pt type is comfortable to read. Use 750 DPI for 3.0 pt.
 # Usage: solid_tiles.sh card.pdf outdir [dpi] [rows]
 set -euo pipefail
 pdf=$1

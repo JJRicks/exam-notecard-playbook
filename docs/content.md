@@ -121,3 +121,128 @@ No quiz covered L23 to L27, so those sections lean on the lesson examples and th
 ### Shortcuts worth reusing in Unit 4 and the final
 
 Linear `f` on a circle: `±R√(a²+b²)`. Tetrahedron under a plane: `abc/6`. Linear function over a triangle: its value at the centroid. Product integrand with number limits: multiply single integrals. Corner tetrahedron: `∭ x^p y^q z^s = p! q! s! / (p+q+s+3)!`. One rose petal: `πa²/(4n)`. Integrand without `z`: multiply by the stick length.
+
+## Final exam (Lessons 28 to 36, 2026-12-08)
+
+### What the user asked for this time
+
+- "Let's take all the learnings from the last card and pour them into this one for the final exam."
+- "Question types and variants which appear in the quizzes tend to appear on the exams, but i wanna make sure we can cover as many example variants from the lessons as we can as well. Worked examples, shortcuts."
+- "Last time, the shortcuts and worked examples combined with the references to the equation sheet and plain language explanations of what and how were really successful."
+- The stamp block "was only something put in as a placeholder because one time we had blank space. Not needed anymore really—that is, if we can cram extra information in by ditching it."
+- Smaller type "just a tiny bit", "maximum space usage". See [typesetting.md](typesetting.md).
+
+### How that changed the entries
+
+The structure is the Unit 3 one, which the user called "literally perfect": a section per lesson, an entry per problem type, and in each entry the plain-language meaning, the tag with every letter explained, the steps, then examples and shortcuts. Two things are new.
+
+**Every source problem is an example.** All 22 quiz questions and all the lesson examples and practice problems (about 80) are on the card, each with its answer and the one or two steps that decide it. Quiz ones are marked:
+
+```latex
+\exq7 $f=3x-9$, $C$: $x=t$, $y=3t-9$, $-4\le t\le2$: $\vb r'=\ip{1,3}$, speed $\rt10$ \then\ ...
+```
+
+One-step problems (classify a field, could it be conservative, divergence at a point) are run together, several to a line.
+
+**A shortcut sits next to the example it shortens, and is checked against it.** The pattern is example by the lesson's method, then ★ shortcut, then the same number with a ✓:
+
+```latex
+... $=\I{1}{2}(2x-15/2)\,dx=3-15/2=-9/2$. \shc Rectangle and an integrand without squares ...:
+value at the CENTER × area: at $(3/2,-1/2)$: $(3+1/2-8)(1)=-9/2$ \ok.
+```
+
+Counts on the shipped card: 58 problem-type entries, 120 worked examples (23 of them marked as quiz types), 33 ★, 19 ⚠, all 29 formulas of the sheet's Unit 4 page tagged at least once, 44,851 characters.
+
+### Sources, and what each was good for
+
+| Source | Use |
+|---|---|
+| Lessons 28 to 36 (PDF) | Scope and every problem statement. Guided notes: examples blank, practice answers given. `pdftotext` drops exponents inside exponents; crop the problem as an image when the text looks odd |
+| Quiz 7 and Quiz 8 (Knewton, with explanations) | The 22 question types and the answer-box formats ("set up" questions want limits and integrand only). `pdftotext` without `-layout` reads in order well enough to take every question and answer from the text. Both scored 100%, so no misses to record |
+| "Notecard Gold" PDF (AI summary of the user's study sessions) | The shortcuts that had worked in homework: midpoint rule on boxes, centroid rule on triangles, flatten the dome, constant divergence × volume, power-density center of mass, close and subtract. Its formulas are inline images, so read the pages as PNGs at 100 DPI |
+| Equation sheet | Tags. Page 8 had changed since Exam 3 |
+
+Lesson 36 had no quiz, so its section leans on the lesson and on Gold's homework problems.
+
+### Scope
+
+The folder held Lessons 28 to 36 only, so the card covers only them, and the hand-over message said so. Earlier-unit skills that these lessons use (limits of double and triple integrals, polar and spherical volume elements, cross product, parametrizing curves) are in the toolkit with their sheet tags.
+
+### Source errors found
+
+- Lesson 30, practice 1: the key prints 9 for `∫ −24x²yz dx − 5z dy − 8xy dz` along `⟨t, t², t³⟩`, `0 ≤ t ≤ 1`. It is −9. The card gives −9 and says the key's minus sign is missing.
+- Lesson 28, practice 1 asks for "the moment of inertia I_y about the x-axis". `I_y` is about the y-axis, and the key's value is `I_y`.
+- Lesson 35, example 2 gives a triangle by its vertices and no direction of travel. The card gives 45/2 for the order listed (counterclockwise seen from above) and says the reverse is −45/2.
+- The sheet: 8L2 has no `dA`, 8L12 has `r` for `R`, 8R14 has an unmatched bracket, and 8L13 uses `n(t)` without defining it.
+- Lesson 34 calls `⟨u cos v, u sin v, u²⟩` an elliptic paraboloid. It is a circular one; the elliptic examples need the `a`, `b` factors, which the card gives.
+
+### Shortcuts on this card, by how often they paid
+
+- **Constant integrand × size.** Green with constant `Q_x − P_y` or `P_x + Q_y`: times the area. Divergence theorem with constant divergence: times the volume. Seven of the source problems fall to it.
+- **Center or centroid.** Rectangle or box with sides parallel to the axes, integrand with every letter to the first power at most (`xy` is fine): value at the center × size. Triangle, linear integrand: value at the centroid × area.
+- **Flatten the dome** (Stokes): replace the surface by the flat disk with the same edge; only `Q_x − P_y` is needed, with `z` set to the disk's height, and with the sign changed if the surface's normal points down. All four "surface integral of a curl" problems are one line this way.
+- **Product density on a rectangle.** `ρ = k x^p y^q` on `[0, a] × [0, b]`: `x̄ = a(p+1)/(p+2)`. Linear density on a box: `x̄` = center + coefficient × side²/(12 ρ_center).
+- **Conservative first.** Check `P_y = Q_x` before parametrizing; then end minus start.
+- **Straight path.** A linear `f` along a segment: average of the end values × length. Components of the form `a t² + b`: the path is a segment, so its length is the distance between the ends (needs `t ≥ 0`).
+- **Cross products to copy.** Cylinder `⟨R cos u, R sin u, 0⟩`, graph `⟨−g_x, −g_y, 1⟩`, sphere `R sin φ ⟨x, y, z⟩`, flat piece `⟨0, 0, x_u y_v − x_v y_u⟩`.
+- **Potential by union.** Integrate each component in its own variable and write each different term once, then check `∇f = F`.
+
+Every one of these has a condition. The second reader's list of the ones first written without it is in [workflow.md](workflow.md).
+
+## Final exam, 3.0 pt variant (2026-12-09): what it is, when, how
+
+### What the user asked for
+
+"What if we tried going to 3.0, and used the extra space to improve the base explanations of each concept; one that reads more naturally and gives more easy to understand 'what it is'/'how it's used and when' detail."
+
+So the room gained (61 lines, about 6,100 characters) went to explanations only. No example, number or tag changed: `tools/srcdiff.py old.tex new.tex` lists every changed word, and the sympy script is the 3.2 pt card's.
+
+### How the entries changed
+
+**Each lesson opens with what the lesson is about**, before its first topic:
+
+> **L30 LINE INTEGRALS** An ordinary integral adds things up along the x-axis. A line integral adds things up along a curve C. Two kinds: add up a NUMBER that lives at each point of the path (how much in total), or add up how hard a vector field pushes ALONG the path (work) or flows ACROSS it (flux). Each is worked the same way: describe the path with one variable t, rewrite everything in t, do an ordinary integral in t.
+
+**Each topic says what it is in sentences, then `\when`, then `\how`.** `\when` prints a bold "When:" and names the wording or notation that identifies the problem. The legend explains it. Before and after:
+
+```latex
+% 3.2 pt card
+\pt{Scalar line integral} \sh{8L10} $\Ic f\,ds$: (value of $f$) × (tiny length), added up along $C$ = area of the
+curtain hanging between $C$ and the graph of $f$ (negative where $f<0$) = mass of a wire of density $f$.
+% 3.0 pt variant
+\pt{Scalar line integral} \sh{8L10} $\Ic f\,ds$: walk along $C$ and add up (value of $f$ where you stand) × (tiny
+length of path). Two pictures: the area of a fence built along $C$ whose height at each point is $f$ (negative
+where $f<0$), or the mass of a wire bent into the shape of $C$ with density $f$. \when the integral ends in $ds$;
+``mass of a wire''.
+```
+
+What made a passage read naturally:
+
+- Sentences with verbs, where the old text chained three "=" signs.
+- One picture per concept, from ordinary life: seesaw (moment), fingertip (center of mass), wind map (vector field), height map and uphill arrows (potential and gradient), fence and wire (scalar line integral), net in a stream (flux, both kinds), hill and trail (path independence), paddle wheel (curl), latitude and longitude (parametrized surface), soap film on a wire loop (Stokes), the skin of a solid (Divergence Theorem).
+- "Why you want it" for each theorem, as work saved: four line integrals become one double integral; six flux integrals become one triple integral.
+- A link to what the reader already knows: a line integral is an ordinary integral along a curve; a surface integral is "L30 one dimension up"; Stokes is Green lifted into space; the Divergence Theorem is the 3D version of Green's flux form.
+- "When:" lists what the problem will literally show: `ds`, `F · dr`, "work done by", "flux across", "any curve from A to B", `curl F · dS`.
+
+Counts on the delivered variant: 51,367 characters (the 3.2 pt card: 44,851), 12,504 words against 11,275, 13 "When:" lines, and the same 58 topics and 120 worked examples.
+
+### Fitting it
+
+The first draft was 19 lines too long. What was cut, in this order, and nothing else: reasons for why a rule works (equal mixed partials behind the cross-partial property), cues that only repeated the topic's name ("When: the words 'moment of inertia'"), a second picture for one concept, and a closing warning in L33 that the new "When:" lines had made redundant. See "Prose on a full card" in [typesetting.md](typesetting.md).
+
+### What the second reader found
+
+No statement was mathematically wrong and every picture was safe for signs. It read 43 changed passages and passed 37. Four of the 13 "When:" cues, one new check and one phrase needed tighter wording:
+
+| Card said | Problem | Fixed to |
+|---|---|---|
+| Green: "When: the curve is closed and flat (rectangle, triangle, circle, ...)" | A triangle in space is flat too. The card's own Stokes example, a triangle with 3D corners, matched the cue word for word, and Green's recipe gives 0 there where the answer is 45/2 | "When: C is closed, in the xy-plane (...)" |
+| Divergence Theorem: "..., 'outward flux', any closed surface" | "Outward" alone is not a cue. Quiz 8 puts an outward normal on an open hemisphere (a Stokes problem), and on the card's open dome the theorem alone gives 16π against a true 20π | "any CLOSED surface (outward flux)" |
+| Flux through a surface: "..., an 'oriented' surface" | No Lesson 34 question says "oriented". The Lesson 36 questions do: "outward-oriented surface of the solid E" | "... on an OPEN surface (closed: L36)" |
+| Scalar line integral: "When: the integral ends in ds; 'mass of a wire'" | All three Lesson 30 integrals end in ds (`f ds`, `F · T ds`, `F · N ds`), and the quiz says "the line integral of f over the curve C" with no ds in sight | "When: 'line integral of f' (no F); ends in f ds" |
+| Last checks: "a length or an area is never negative" | The new Lesson 30 text calls `∫ f ds` the area of a fence, "negative where f < 0", and its quiz answer is −72√10 | "arc length and surface area are never negative" |
+| "the work of a conservative field needs no integration" | Finding `f` takes integration. What is saved is the parametrization | "needs no parametrization" |
+
+It also pointed at something outside the rewrite: Lesson 28 asks for "the moment of inertia I_y about the x-axis" and its key is `I_y`. The variant now ends L28 with "A question may say 'I_y about the x-axis' (the lesson does): go by the symbol, I_y uses x²", paid for by trimming three of the new phrases in the same section. The 3.2 pt card does not have this line.
+
+The lesson: a "When:" is a classifier. Test each cue against the problems it must NOT catch, on the card and in the quizzes, and not only against its own examples. Three of the four bad cues matched a problem from a later lesson.

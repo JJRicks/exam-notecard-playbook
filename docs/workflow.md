@@ -168,3 +168,53 @@ Column 4 must show at least `\stamplines` lines free. One more line per column i
    Shortcuts and one-line rules are where the conditions go missing. Reread each ★ asking "always?" before the reviewer has to.
 
 **Deliver** as in step 10. The offsets are the same: 90 pt in x and 216 pt in y between a word on the card and on the letter sheet.
+
+## Final-exam card: what differed (2026-12-08)
+
+Same steps as the solid layout above. The differences, in the order they came up:
+
+**Brief.** The user dropped the stamp block and asked for slightly smaller type. Both are now the template's defaults (`\stamplines{0}`, 3.2 pt). Scope came from the reference folder (Lessons 28 to 36); the hand-over message said so in one line, in case the exam covers more.
+
+**Sheet.** Diff it against the previous copy before reading it (command in [equation-sheet-map.md](equation-sheet-map.md)). Only page 8 had changed, and it had changed completely.
+
+**Reading.** Order that worked: sheet as images, lesson text, quiz text (plain `pdftotext`, no `-layout`), then the user's notes as page images. Crop single lesson problems as images wherever the text looked wrong. About 25 minutes.
+
+**Verify before writing.** One sympy script, 260 checks before the first line of the card was typed, 312 by the end. `examples/final/verify_examples.py`.
+
+**Write, then fill.** The first complete draft left 53 lines free at 3.2 : 119. They went, in this order, to: variants the lessons did not work (flux through a graph, curved surface area, a non-constant divergence, a region between curves, a polar plate, a path given by its end points), then shortcuts from the user's notes, then the section-final lines (`tools/short_lines.py`). Verify each addition in the same script before typing it.
+
+**Fit.** No stamp, so the target is one page with column 4 at 0.3 lines blank:
+
+```bash
+tools/solid_fit.sh Final_Notecard_6x5.tex 3.2:118 3.2:119 3.15:121
+python3 tools/short_lines.py out/Final_Notecard_6x5.pdf --pitch=3.0237
+```
+
+**Proof.** All four passes, with the second reader started the moment the text was complete and the tiles, print sheets and these notes done while it ran. It took 24 minutes. The card was handed over before it finished, with that stated, and re-issued 20 minutes later.
+
+What the second reader found on the final-exam card: no wrong numbers, no wrong tags, no mismatch with a source (119 examples re-derived, 92 tags checked against the sheet images). One orientation rule gave the wrong sign in a case the card did not exclude, and five shortcuts needed a condition:
+
+| Card said | Fixed to |
+|---|---|
+| Stokes: parametrize the edge ccw "for an upward or outward N" | ccw seen from above when N points UP (upward graph, or outward on a dome above its edge); when N points down (outward on a bowl below its edge), still go ccw and multiply by −1 |
+| One-term fields: guess `f` from `P`, "then see whether `f_y = Q` and `f_z = R`" | Only when every component contains every letter; a match proves conservative, a mismatch proves nothing (`⟨−7y, −7x, −6/z²⟩` fails the guess and is conservative) |
+| Components of the form `a t² + b`: the path is a segment | adds `t ≥ 0` (if `t` changes sign the point doubles back) |
+| "`u` and `v` only to the first power = a flat piece" | "every component = (number)u + (number)v + number (no uv)": the card's own `⟨v, u, uv⟩` is not flat |
+| Flatten the dome: `∬ (Q_x − P_y) dA` over the disk | put `z` = the disk's height into `Q_x − P_y` first |
+| Source-free exactly when `div F = 0` | adds "domain without holes" |
+
+Smaller ones of the same kind: the center rule needs the rectangle's sides parallel to the axes; "two potentials differ by a constant" needs a connected domain; ball and sphere shortcuts need the center at the origin; `(1/2)∮ x dy − y dx` needs ccw. Two layout points: three circulation examples had drifted under the flux-form heading, and "flux explicitly called outward keeps its sign" belonged next to "the course's clockwise flux is inward", not two lessons away.
+
+The same lesson as Unit 3, sharper: every ★ is a rule with a hidden "when". Write the "when" as part of the shortcut the first time, and test each one against the card's own examples for a counterexample.
+
+## 3.0 pt variant of the final card: what differed (2026-12-09)
+
+A revision of a finished card, not a new one. Most of the time went to the fit and the proof.
+
+1. **Copy, don't overwrite.** `Final_Notecard_3pt_6x5.tex` beside the shipped file, and print sheets under matching names. The user asked "what if we tried", and the shipped size was itself unproven in print.
+2. **Fit the old text at the new size first:** `tools/solid_fit.sh card.tex 3.0:126 3.0:127 3.0:128`. The lines left free are the budget.
+3. **Settle the script size with `tools/solid_collisions.sh`** before writing anything ([typesetting.md](typesetting.md)).
+4. **Write the new text as anchored replacements** in an edits file (`R = [(old, new), ...]`), starting from the lessons' own wording for each concept. Run `tools/try_edits.py`, trim, repeat. Apply only a set that was tried.
+5. **Proof.** `tools/srcdiff.py old.tex new.tex` to confirm that only explanations changed; the sympy script again; `solid_collisions.sh`; all 20 tiles at 750 DPI (`tools/solid_tiles.sh card.pdf tiles 750`).
+6. **A second reader, on the diff only.** Give it both sources and the `srcdiff.py` output. Ask about each changed statement: correct as written, true always, and does each "When:" send a student to the method the card's own example uses (checked against the quiz questions too). It took about 14 minutes and found four cues that also matched a problem from another lesson. Findings are in [content.md](content.md).
+7. **Deliver** the three PDFs beside the 3.2 pt ones, built in place, and say which file is which.
