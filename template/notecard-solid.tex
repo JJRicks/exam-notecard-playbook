@@ -6,9 +6,9 @@
 % When the text is complete:  python3 tools/short_lines.py card.pdf --pitch=<pitch>   (fill or pull back each section's last line)
 \documentclass{article}
 % ---------- the knobs ----------
-\newcommand\bodysize{3.2}      % body type size (pt): 3.2 on the final-exam card (2026-12), 3.3 on Unit 3
-\newcommand\nlines{119}        % text lines per column: sets the line pitch (pitch = (360pt - 2 edgemargin - 1em)/(nlines-1)); 115 at 3.3 pt
-\newcommand\scriptratio{0.768} % first-level scripts as a fraction of the body. 0.768 x 3.2 = 0.745 x 3.3: scripts stay 2.25 PDF pt when the body shrinks
+\newcommand\bodysize{3.2}      % body type size (pt): 3.2 on the final-exam card (2026-12), 3.3 on Unit 3, 3.0 on the final card's variant
+\newcommand\nlines{119}        % text lines per column: sets the line pitch (pitch = (360pt - 2 edgemargin - 1em)/(nlines-1)); 115 at 3.3 pt, 127 at 3.0 pt
+\newcommand\scriptratio{0.768} % first-level scripts as a fraction of the body. 0.768 x 3.2 = 0.745 x 3.3: scripts stay 2.25 PDF pt when the body shrinks. Below 3.2 pt use 0.745 instead (scripts scale with the body), or stacked limits touch
 \newcommand\sidemargin{0.3pt}  % left/right inset so edge glyphs are not clipped; top and bottom are 0
 \newcommand\edgemargin{0pt}    % safety inset on all four sides if a cut ever clips text (1pt costs about 5 lines: re-fit after)
 \newcommand\colgap{1.4pt}      % gap between columns, with a hairline rule down its middle
@@ -96,6 +96,7 @@
 \newcommand\ex{\textit{Ex}\ }                  % worked example
 \newcommand\exq[1]{\textit{Ex}\,\textbf{Q#1}\ } % worked example of a type that was on Quiz #1 (explain it in the legend)
 \newcommand\how{\textbf{How:}\ }
+\newcommand\when{\textbf{When:}\ }              % how to recognize that kind of problem (explain it in the legend)
 \newcommand\warn{{\symf ⚠}}                    % pitfall
 \newcommand\shc{{\symf ★}}                      % shortcut / extra
 \newcommand\ok{{\symf ✓}}                       % checked

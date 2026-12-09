@@ -304,3 +304,79 @@ A section header that is nearly a full line wide leaves room for one word after 
 ### Untested
 
 - 3.2 pt in print. On screen at 1200 DPI, and in a 1-bit 1200 DPI render, it is crisp.
+
+## 3.0 pt variant of the final card (2026-12-09): scripts scale again, collisions counted
+
+The day after the final card shipped the user asked "what if we tried going to 3.0", with the room gained going to fuller explanations (see [content.md](content.md)). It was built as `Final_Notecard_3pt_*` beside the 3.2 pt card. Measured on the delivered variant:
+
+| Item | Final at 3.2 pt | 3.0 pt variant |
+|---|---|---|
+| Body | 3.2 pt (3.188 PDF) | 3.0 pt (2.989 PDF) |
+| Line pitch | 3.024 pt, ratio 0.945 | 2.833 pt, ratio 0.944 |
+| Lines per column | 119 | 127 |
+| Math | 2.93 PDF pt | 2.75 PDF pt |
+| Scripts | 2.25 PDF pt (0.768 of the body) | 2.05 PDF pt (0.745 of the body) |
+| Characters (pdftotext, with spaces) | 44,851 | 51,367 |
+| Lines touching the next line at 1200 DPI | 118 | 84 |
+
+One line holds about 100 characters at this size.
+
+### Why the scripts are not held this time
+
+"When the body shrinks, hold the scripts" stops working here. In ems of the body, with `s` the script ratio and 0.67 the height of a Fira digit at `Scale=0.92`:
+
+- the top of a single superscript is at `0.346 - 0.085 + 0.67 s` (0.085 is the drop in `\supx`);
+- the two stacked limits of `\I` are `0.671 - 0.02 - 0.10 - 0.67 s` apart (0.02 and 0.10 are the shifts in `\supy` and `\suby`).
+
+| Script ratio `s` | Scripts on a 3.0 pt body | Superscript top | Gap between stacked limits |
+|---|---|---|---|
+| 0.745 (Unit 3's proportion) | 2.05 PDF pt | 0.760 em | 0.052 em |
+| 0.768 (the 3.2 pt card's) | 2.11 | 0.776 | 0.036 |
+| 0.8195 (2.25 PDF pt, held) | 2.25 | 0.810 | 0.002: the two limits touch |
+
+The descenders of the line above come down to 0.791 em, so a held superscript also meets every `g`, `p`, `y` and parenthesis above it. A 2400 DPI crop of an integral with limits 4 and 5 showed the limits touching. The variant therefore uses 0.745: it is the printed Unit 3 card scaled by 0.909 in every dimension. The largest ratio that keeps the 3.2 pt card's clearances is 0.767, which is that card's own, so 3.2 pt is the smallest body at which 2.25 pt scripts fit.
+
+### Counting collisions
+
+`tools/solid_collisions.sh card.tex outdir` replaces looking for touching lines by eye:
+
+1. `parity_tex.py` writes a copy of the card in which every section is set in a box, taken apart one line at a time with `\vsplit`, and put back with alternate lines red and blue. Tags and headers keep their own colours.
+2. `same_layout.py` confirms that every word of the copy is where the card has it.
+3. `collisions.py` renders the copy at 1200 DPI, counts the places where red ink is within 0, 1, 2 or 3 pixels of blue ink, and writes a contact sheet of the touching ones.
+
+| Card | Touching | Within 1 px | 2 px | 3 px |
+|---|---|---|---|---|
+| Unit 3 as printed: 3.3 pt, scripts 0.745 | 92 | 137 | 244 | 411 |
+| Final: 3.2 pt, scripts 0.768 | 118 | 186 | 308 | 469 |
+| The 3.2 pt text at 3.0 : 127, scripts 0.8195 (held) | 152 | 210 | 355 | 635 |
+| same, scripts 0.795 | 136 | 195 | 328 | 580 |
+| same, scripts 0.768 | 125 | 184 | 304 | 560 |
+| same, scripts 0.745 | 87 | 162 | 279 | 534 |
+| The 3.0 pt variant as delivered (15% more text) | 84 | 150 | 282 | 594 |
+
+A solid card is never free of touches. Integral signs are taller than the pitch, radical signs reach the line above, and a lower limit sits on the next line's upper limit wherever two integrals line up. The Unit 3 card has 92 and the user called its print "literally perfect", so the count is a comparison and not a pass mark. Read the contact sheet for any script that has become hard to make out. None had.
+
+The 3.2 pt card has a quarter more touches than Unit 3. If its print shows smudged limits, set `\scriptratio{0.745}` there as well (scripts 2.19 PDF pt) and re-fit.
+
+### Fit
+
+The 3.2 pt card's text at 3.0 pt, scripts at 0.8195:
+
+| Size : lines | Pitch | Ratio | Lines free |
+|---|---|---|---|
+| 3.0 : 126 | 2.856 | 0.952 | 55 |
+| 3.0 : 127 | 2.833 | 0.944 | 59 (61 with scripts at 0.745: used) |
+| 3.0 : 128 | 2.811 | 0.937 | 63, tighter than any card so far |
+
+So the move from 3.2 : 119 to 3.0 : 127 bought 61 lines, about 6,100 characters.
+
+### Prose on a full card
+
+The first draft of the new explanations was 8,200 characters for 6,100 characters of room: 19 lines over. Two things about fitting sentences, as opposed to examples:
+
+- TeX breaks a paragraph as a whole, and a section is one paragraph. An addition in the middle of a section can cost a line or nothing. In one section 26 characters cost nothing, 10 more cost a line, and its last line read 44% full both before and after 58 characters that added a line. Free room cannot be read off `short_lines.py`.
+- `tools/try_edits.py card.tex edits.py` builds a scratch copy with the edits and prints the fit; `--apply` writes the card only if the result is one clean page. Try, read the result, then apply exactly the set that was tried. Additions at the very end of a section are the predictable ones.
+
+### Untested
+
+- A 3.0 pt body and 2.05 pt scripts in print. In a 1200 DPI render both are crisp.

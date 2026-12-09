@@ -1,6 +1,6 @@
 # Exam notecard playbook
 
-For Claude agents asked to build a printed exam notecard. It records how the Math 215 Exam 2 card was made on 2026-10-27, the Exam 3 card on 2026-11-16 and the final-exam card (Lessons 28 to 36) on 2026-12-08, what went wrong, and what to do next time. The user called the Exam 2 card "beautiful" and, afterward, a "big success", then asked for the Exam 3 card to be denser still. After Exam 3: "this was SOOOO good. The layout was literally perfect in every way." For the final they asked for the same card again, a little smaller and with no stamp block.
+For Claude agents asked to build a printed exam notecard. It records how the Math 215 Exam 2 card was made on 2026-10-27, the Exam 3 card on 2026-11-16 and the final-exam card (Lessons 28 to 36) on 2026-12-08, what went wrong, and what to do next time. The user called the Exam 2 card "beautiful" and, afterward, a "big success", then asked for the Exam 3 card to be denser still. After Exam 3: "this was SOOOO good. The layout was literally perfect in every way." For the final they asked for the same card again, a little smaller and with no stamp block. The next day they asked to try 3.0 pt and to spend the room gained on fuller plain-language explanations; that variant sits beside the 3.2 pt card.
 
 ![The finished Unit 2 card: front on the left half, back on the right](examples/unit2/preview.png)
 
@@ -8,10 +8,12 @@ For Claude agents asked to build a printed exam notecard. It records how the Mat
 
 ![The finished final-exam card: 3.2 pt, 119 lines per column, no stamp block](examples/final/preview.png)
 
+![The 3.0 pt variant of the final-exam card: 127 lines per column, fuller explanations](examples/final-3pt/preview.png)
+
 ## Start here
 
 1. Follow [docs/workflow.md](docs/workflow.md) in order.
-2. Copy `template/notecard-solid.tex` and `template/letter-sheet.tex` into the user's notecard folder as `UnitN_Notecard_6x5.tex` and `UnitN_Notecard_Letter.tex`. Point `\cardpdf` in the sheet at the new card PDF. `notecard-solid.tex` is the current layout (zero margins, lines set solid); its knobs are set as shipped for the final-exam card (3.2 pt, 119 lines, no stamp block). `template/notecard.tex` is the roomier Unit 2 layout, kept in case the user wants it back.
+2. Copy `template/notecard-solid.tex` and `template/letter-sheet.tex` into the user's notecard folder as `UnitN_Notecard_6x5.tex` and `UnitN_Notecard_Letter.tex`. Point `\cardpdf` in the sheet at the new card PDF. `notecard-solid.tex` is the current layout (zero margins, lines set solid); its knobs are set as shipped for the final-exam card (3.2 pt, 119 lines, no stamp block), with the 3.0 pt variant's settings in the comments beside them. `template/notecard.tex` is the roomier Unit 2 layout, kept in case the user wants it back.
 3. Check [docs/gotchas.md](docs/gotchas.md) when anything looks wrong.
 
 ## The spec that worked
@@ -29,6 +31,20 @@ For Claude agents asked to build a printed exam notecard. It records how the Mat
 | Stamp area | Hollow "STAMP HERE" at the bottom of column 4 | Same, 9 lines tall | None. The user: it "was only something put in as a placeholder because one time we had blank space" |
 | Engine | Tectonic 0.17.0 (XeTeX), installed with Homebrew | Same | Same |
 | Capacity | 25,367 characters, against about 16,000 on the Unit 1 card | 40,736 characters | 44,851 characters |
+
+### The 3.0 pt variant of the final card (2026-12-09)
+
+The user, the day after the final card shipped: "what if we tried going to 3.0, and used the extra space to improve the base explanations of each concept; one that reads more naturally and gives more easy to understand 'what it is'/'how it's used and when' detail". It was built beside the 3.2 pt card as `Final_Notecard_3pt_*`, not over it, so they can print both and keep the one they can read. Only these items differ:
+
+| Item | Final at 3.2 pt | 3.0 pt variant |
+|---|---|---|
+| Body type | 3.2 pt on a 3.024 pt pitch: 119 lines per column | 3.0 pt on a 2.833 pt pitch: 127 lines per column |
+| Scripts | 2.25 PDF pt (0.768 of the body) | 2.05 PDF pt (0.745 of the body, the Unit 3 proportion) |
+| Entries | Meaning, tag, steps, examples | Each lesson opens with what it is about. Each topic says what it is in sentences, then **When:** (how to spot that kind of problem), then **How:**, then the examples |
+| Capacity | 44,851 characters | 51,367 characters, same 120 worked examples |
+| Lines touching the next line at 1200 DPI (`tools/solid_collisions.sh`) | 118 (the printed Unit 3 card: 92) | 84 |
+
+Neither size has been seen in print.
 
 ## Rules that would have saved the most time
 
@@ -55,6 +71,14 @@ From the final-exam card:
 15. **When the body shrinks, hold the scripts.** `\scriptratio` keeps integral limits and exponents at the size already proven in print. They were the smallest glyphs on the Unit 3 card.
 16. **Never type a number you have not computed, even as a placeholder.** Two "expected" values typed from memory into the check script were both wrong. The script caught them because it computed them too.
 
+From the 3.0 pt variant of the final card:
+
+17. **A variant goes beside the shipped card, under its own name.** "What if we tried" is a request to try, and the shipped size was itself unproven. Say which file is which at hand-over.
+18. **Count line-to-line touches; don't eyeball them.** `tools/solid_collisions.sh` sets alternate lines in red and blue and counts where the two inks meet. It settled the script size in a few minutes and showed that the proven Unit 3 card has 92 such touches, so some are normal.
+19. **Below 3.2 pt the scripts scale with the body.** Rule 15 runs out: scripts held at 2.25 pt on a 3.0 pt body make stacked integral limits touch each other. Use `\scriptratio{0.745}`. The arithmetic is in [docs/typesetting.md](docs/typesetting.md).
+20. **Explain in sentences, and say "When:".** What it is, in words a classmate would use, with one everyday picture; **When:** the wording or notation that identifies the problem; **How:** the steps. A "When:" is a classifier, so test each one against the problems it must not catch: the second reader found four cues that also matched a problem from another lesson. See [docs/content.md](docs/content.md).
+21. **Try every edit to a full card before applying it.** `tools/try_edits.py`. Ten characters cost a line in one place and fifty-eight cost nothing in another, because TeX re-breaks the whole paragraph.
+
 ## What's here
 
 | Path | Contents |
@@ -65,12 +89,13 @@ From the final-exam card:
 | [docs/gotchas.md](docs/gotchas.md) | Every failure so far: symptom, cause, fix |
 | [docs/equation-sheet-map.md](docs/equation-sheet-map.md) | Tag-by-tag map of the Math 215 sheet, including Units 3 and 4 |
 | `template/` | `notecard-solid.tex` (current layout), `notecard.tex` (Unit 2 layout), `letter-sheet.tex`: preamble as shipped, sample entries, the reusable toolkit, the stamp block |
-| `tools/` | Solid layout: `solid_stats.py`, `solid_fit.sh`, `solid_tiles.sh`, `check_scripts.py`, `short_lines.py`. Unit 2 layout: `card_stats.py`, `fit_size.sh`, `proof_tiles.sh`. Either: `defrac.py` |
+| `tools/` | Solid layout: `solid_stats.py`, `solid_fit.sh`, `solid_tiles.sh`, `check_scripts.py`, `short_lines.py`, `solid_collisions.sh` (which runs `parity_tex.py`, `same_layout.py`, `collisions.py`), `try_edits.py`, `srcdiff.py`. Unit 2 layout: `card_stats.py`, `fit_size.sh`, `proof_tiles.sh`. Either: `defrac.py` |
 | `examples/unit2/` | The shipped Unit 2 card: sources, PDFs, preview |
 | `examples/unit3/` | The shipped Unit 3 card: sources, PDFs, preview, and `verify_examples.py`, the sympy check of its worked examples |
 | `examples/final/` | The shipped final-exam card (Lessons 28 to 36): sources, PDFs, preview, and its `verify_examples.py` |
+| `examples/final-3pt/` | Its 3.0 pt variant with fuller explanations: sources, PDFs, preview. The worked examples are the same, so `examples/final/verify_examples.py` covers it |
 
-The Unit 2 example `.tex` differs from the shipped file only in using an absolute path for the Bell font, so it builds from a clone. Its rebuilt text matches the shipped PDF. The Unit 3 and final-exam examples are the shipped files unchanged.
+The Unit 2 example `.tex` differs from the shipped file only in using an absolute path for the Bell font, so it builds from a clone. Its rebuilt text matches the shipped PDF. The Unit 3 and final-exam examples (both sizes) are the delivered files unchanged.
 
 ## Not in this repo
 
@@ -87,11 +112,13 @@ The user's report on the Unit 3 card, after the exam (2026-11-18): "this was SOO
 
 On the text size they added: "the text was the perfect size too, we could probably to even a tad smaller but we might be starting to push it (i print at 1200dpi)". So 3.3 pt set solid is right. They have not commented on the no-margin cut or the fold.
 
-Asking for the final-exam card on 2026-12-08 they went a step further: "It was still clearly legible too, I think we even have more room to turn the text size even further down just a tiny bit. Maximum space usage". The final-exam card is that step: 3.2 pt body, with the scripts left at the Unit 3 size. **3.2 pt has not been reported on yet.** Ask how it printed and record the answer here. Until then treat 3.2 pt as the floor, and do not go below it without asking.
+Asking for the final-exam card on 2026-12-08 they went a step further: "It was still clearly legible too, I think we even have more room to turn the text size even further down just a tiny bit. Maximum space usage". The final-exam card is that step: 3.2 pt body, with the scripts left at the Unit 3 size. **3.2 pt has not been reported on yet.** Ask how it printed and record the answer here.
+
+The next day (2026-12-09), before reporting on a print, they asked for more: "what if we tried going to 3.0, and used the extra space to improve the base explanations of each concept; one that reads more naturally and gives more easy to understand 'what it is'/'how it's used and when' detail". The 3.0 pt variant is the answer, delivered beside the 3.2 pt card so they can print both. **3.0 pt has not been reported on either.** Ask which one they used and how it read. Do not go below 3.0 pt without asking.
 
 ## Still unknown
 
-- The smallest size the user can read. No agent has seen a printed card, so any floor has to come from them. 3.3 pt set solid is "the perfect size" and "clearly legible". 3.2 pt was shipped for the final and is untested in print.
+- The smallest size the user can read. No agent has seen a printed card, so any floor has to come from them. 3.3 pt set solid is "the perfect size" and "clearly legible". The final was delivered at 3.2 pt and at 3.0 pt; neither has been reported on. At 3.0 pt the scripts are 2.05 PDF pt, 9% smaller than any the user has read.
 - Print settings beyond resolution. The user prints at 1200 DPI on "a professional industrial printer"; the paper and any other settings are unknown.
 - Whether a non-CAS calculator is allowed. For Exam 3 the user said the problems "need to be done by hand", so the Unit 3 and final-exam cards give exact-value methods only. One Lesson 28 example says "use a calculator to evaluate the integrals"; the card gives a by-hand shortcut for it instead.
 - Whether the final exam covers more than Lessons 28 to 36. The reference folder held only those lessons, Quizzes 7 and 8, the sheet and the user's notes, so the card covers only them. This was stated to the user at hand-over.

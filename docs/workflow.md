@@ -207,3 +207,14 @@ Smaller ones of the same kind: the center rule needs the rectangle's sides paral
 
 The same lesson as Unit 3, sharper: every ★ is a rule with a hidden "when". Write the "when" as part of the shortcut the first time, and test each one against the card's own examples for a counterexample.
 
+## 3.0 pt variant of the final card: what differed (2026-12-09)
+
+A revision of a finished card, not a new one. Most of the time went to the fit and the proof.
+
+1. **Copy, don't overwrite.** `Final_Notecard_3pt_6x5.tex` beside the shipped file, and print sheets under matching names. The user asked "what if we tried", and the shipped size was itself unproven in print.
+2. **Fit the old text at the new size first:** `tools/solid_fit.sh card.tex 3.0:126 3.0:127 3.0:128`. The lines left free are the budget.
+3. **Settle the script size with `tools/solid_collisions.sh`** before writing anything ([typesetting.md](typesetting.md)).
+4. **Write the new text as anchored replacements** in an edits file (`R = [(old, new), ...]`), starting from the lessons' own wording for each concept. Run `tools/try_edits.py`, trim, repeat. Apply only a set that was tried.
+5. **Proof.** `tools/srcdiff.py old.tex new.tex` to confirm that only explanations changed; the sympy script again; `solid_collisions.sh`; all 20 tiles at 750 DPI (`tools/solid_tiles.sh card.pdf tiles 750`).
+6. **A second reader, on the diff only.** Give it both sources and the `srcdiff.py` output. Ask about each changed statement: correct as written, true always, and does each "When:" send a student to the method the card's own example uses (checked against the quiz questions too). It took about 14 minutes and found four cues that also matched a problem from another lesson. Findings are in [content.md](content.md).
+7. **Deliver** the three PDFs beside the 3.2 pt ones, built in place, and say which file is which.

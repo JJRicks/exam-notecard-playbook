@@ -110,3 +110,13 @@ Any `Missing character` is silent in the PDF, so grep the log for it.
 | `x'^2` would have set the exponent on the prime | The prime is a smashed box, not a superscript | `(x')^2` |
 | The reviewer could not be waited for without stalling | A second reader takes about half an hour | Start it as soon as the text is complete; do the layout proof, the print sheets and the playbook notes meanwhile |
 
+## 3.0 pt variant of the final card (2026-12-09)
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Stacked integral limits touch each other at 3.0 pt | Scripts held at 2.25 PDF pt are 0.82 of the body: the pair needs 1.15 em and the pitch is 0.944 em | `\scriptratio{0.745}` below 3.2 pt. Check with `solid_collisions.sh` and a 2400 DPI crop |
+| A 10-character rewording put the card on to a second page | TeX re-broke the paragraph. The section's last line was 79% full before and after | `try_edits.py` before every edit to a full card |
+| Four edit files were applied when only three had been tried together | The fourth was tried in the same command and its result was not read before applying | Read the try output, then apply exactly that set (`--apply` refuses a result that is not one clean page) |
+| A text diff of the old and new PDFs was 127 KB of noise | `pdftotext` without `-layout` reads the four columns in a different order for each build | Diff the sources: `srcdiff.py old.tex new.tex` |
+| The layout check reported 52 moved words on an identical layout | Positions were compared after rounding to 0.01 pt | Compare with a tolerance; `same_layout.py` uses 0.05 pt |
+| The first collision count looked alarming: 118 on a card that looks clean | Integral signs, radicals and stacked limits touch their neighbours on every solid card | Compare with the printed Unit 3 card (92) and read the contact sheet |

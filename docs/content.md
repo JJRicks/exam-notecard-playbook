@@ -189,3 +189,60 @@ The folder held Lessons 28 to 36 only, so the card covers only them, and the han
 
 Every one of these has a condition. The second reader's list of the ones first written without it is in [workflow.md](workflow.md).
 
+## Final exam, 3.0 pt variant (2026-12-09): what it is, when, how
+
+### What the user asked for
+
+"What if we tried going to 3.0, and used the extra space to improve the base explanations of each concept; one that reads more naturally and gives more easy to understand 'what it is'/'how it's used and when' detail."
+
+So the room gained (61 lines, about 6,100 characters) went to explanations only. No example, number or tag changed: `tools/srcdiff.py old.tex new.tex` lists every changed word, and the sympy script is the 3.2 pt card's.
+
+### How the entries changed
+
+**Each lesson opens with what the lesson is about**, before its first topic:
+
+> **L30 LINE INTEGRALS** An ordinary integral adds things up along the x-axis. A line integral adds things up along a curve C. Two kinds: add up a NUMBER that lives at each point of the path (how much in total), or add up how hard a vector field pushes ALONG the path (work) or flows ACROSS it (flux). Each is worked the same way: describe the path with one variable t, rewrite everything in t, do an ordinary integral in t.
+
+**Each topic says what it is in sentences, then `\when`, then `\how`.** `\when` prints a bold "When:" and names the wording or notation that identifies the problem. The legend explains it. Before and after:
+
+```latex
+% 3.2 pt card
+\pt{Scalar line integral} \sh{8L10} $\Ic f\,ds$: (value of $f$) × (tiny length), added up along $C$ = area of the
+curtain hanging between $C$ and the graph of $f$ (negative where $f<0$) = mass of a wire of density $f$.
+% 3.0 pt variant
+\pt{Scalar line integral} \sh{8L10} $\Ic f\,ds$: walk along $C$ and add up (value of $f$ where you stand) × (tiny
+length of path). Two pictures: the area of a fence built along $C$ whose height at each point is $f$ (negative
+where $f<0$), or the mass of a wire bent into the shape of $C$ with density $f$. \when the integral ends in $ds$;
+``mass of a wire''.
+```
+
+What made a passage read naturally:
+
+- Sentences with verbs, where the old text chained three "=" signs.
+- One picture per concept, from ordinary life: seesaw (moment), fingertip (center of mass), wind map (vector field), height map and uphill arrows (potential and gradient), fence and wire (scalar line integral), net in a stream (flux, both kinds), hill and trail (path independence), paddle wheel (curl), latitude and longitude (parametrized surface), soap film on a wire loop (Stokes), the skin of a solid (Divergence Theorem).
+- "Why you want it" for each theorem, as work saved: four line integrals become one double integral; six flux integrals become one triple integral.
+- A link to what the reader already knows: a line integral is an ordinary integral along a curve; a surface integral is "L30 one dimension up"; Stokes is Green lifted into space; the Divergence Theorem is the 3D version of Green's flux form.
+- "When:" lists what the problem will literally show: `ds`, `F · dr`, "work done by", "flux across", "any curve from A to B", `curl F · dS`.
+
+Counts on the delivered variant: 51,367 characters (the 3.2 pt card: 44,851), 12,504 words against 11,275, 13 "When:" lines, and the same 58 topics and 120 worked examples.
+
+### Fitting it
+
+The first draft was 19 lines too long. What was cut, in this order, and nothing else: reasons for why a rule works (equal mixed partials behind the cross-partial property), cues that only repeated the topic's name ("When: the words 'moment of inertia'"), a second picture for one concept, and a closing warning in L33 that the new "When:" lines had made redundant. See "Prose on a full card" in [typesetting.md](typesetting.md).
+
+### What the second reader found
+
+No statement was mathematically wrong and every picture was safe for signs. It read 43 changed passages and passed 37. Four of the 13 "When:" cues, one new check and one phrase needed tighter wording:
+
+| Card said | Problem | Fixed to |
+|---|---|---|
+| Green: "When: the curve is closed and flat (rectangle, triangle, circle, ...)" | A triangle in space is flat too. The card's own Stokes example, a triangle with 3D corners, matched the cue word for word, and Green's recipe gives 0 there where the answer is 45/2 | "When: C is closed, in the xy-plane (...)" |
+| Divergence Theorem: "..., 'outward flux', any closed surface" | "Outward" alone is not a cue. Quiz 8 puts an outward normal on an open hemisphere (a Stokes problem), and on the card's open dome the theorem alone gives 16π against a true 20π | "any CLOSED surface (outward flux)" |
+| Flux through a surface: "..., an 'oriented' surface" | No Lesson 34 question says "oriented". The Lesson 36 questions do: "outward-oriented surface of the solid E" | "... on an OPEN surface (closed: L36)" |
+| Scalar line integral: "When: the integral ends in ds; 'mass of a wire'" | All three Lesson 30 integrals end in ds (`f ds`, `F · T ds`, `F · N ds`), and the quiz says "the line integral of f over the curve C" with no ds in sight | "When: 'line integral of f' (no F); ends in f ds" |
+| Last checks: "a length or an area is never negative" | The new Lesson 30 text calls `∫ f ds` the area of a fence, "negative where f < 0", and its quiz answer is −72√10 | "arc length and surface area are never negative" |
+| "the work of a conservative field needs no integration" | Finding `f` takes integration. What is saved is the parametrization | "needs no parametrization" |
+
+It also pointed at something outside the rewrite: Lesson 28 asks for "the moment of inertia I_y about the x-axis" and its key is `I_y`. The variant now ends L28 with "A question may say 'I_y about the x-axis' (the lesson does): go by the symbol, I_y uses x²", paid for by trimming three of the new phrases in the same section. The 3.2 pt card does not have this line.
+
+The lesson: a "When:" is a classifier. Test each cue against the problems it must NOT catch, on the card and in the quizzes, and not only against its own examples. Three of the four bad cues matched a problem from a later lesson.
