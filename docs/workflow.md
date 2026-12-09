@@ -179,7 +179,7 @@ Same steps as the solid layout above. The differences, in the order they came up
 
 **Reading.** Order that worked: sheet as images, lesson text, quiz text (plain `pdftotext`, no `-layout`), then the user's notes as page images. Crop single lesson problems as images wherever the text looked wrong. About 25 minutes.
 
-**Verify before writing.** One sympy script, 260 checks before the first line of the card was typed, 303 by the end. `examples/final/verify_examples.py`.
+**Verify before writing.** One sympy script, 260 checks before the first line of the card was typed, 302 by the end. `examples/final/verify_examples.py`.
 
 **Write, then fill.** The first complete draft left 53 lines free at 3.2 : 119. They went, in this order, to: variants the lessons did not work (flux through a graph, curved surface area, a non-constant divergence, a region between curves, a polar plate, a path given by its end points), then shortcuts from the user's notes, then the section-final lines (`tools/short_lines.py`). Verify each addition in the same script before typing it.
 

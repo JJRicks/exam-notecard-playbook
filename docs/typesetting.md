@@ -252,7 +252,7 @@ The user asked for type "even further down just a tiny bit", "maximum space usag
 | Math | 3.02 PDF pt | 2.93 PDF pt |
 | Scripts | 2.25 PDF pt (0.745 of the body) | 2.25 PDF pt (0.768 of the body) |
 | Stamp block | 9 lines | none |
-| Characters (pdftotext, with spaces) | 40,736 | 44,937 |
+| Characters (pdftotext, with spaces) | 40,736 | 44,928 |
 
 ### `\scriptratio`: shrink the body, keep the scripts
 

@@ -28,7 +28,7 @@ For Claude agents asked to build a printed exam notecard. It records how the Mat
 | Marker glyphs | DejaVu Sans for ▸ ⚠ ★ | Same, plus ✓ | Same |
 | Stamp area | Hollow "STAMP HERE" at the bottom of column 4 | Same, 9 lines tall | None. The user: it "was only something put in as a placeholder because one time we had blank space" |
 | Engine | Tectonic 0.17.0 (XeTeX), installed with Homebrew | Same | Same |
-| Capacity | 25,367 characters, against about 16,000 on the Unit 1 card | 40,736 characters | 44,937 characters |
+| Capacity | 25,367 characters, against about 16,000 on the Unit 1 card | 40,736 characters | 44,928 characters |
 
 ## Rules that would have saved the most time
 

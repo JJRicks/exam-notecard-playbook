@@ -151,7 +151,7 @@ One-step problems (classify a field, could it be conservative, divergence at a p
 value at the CENTER × area: at $(3/2,-1/2)$: $(3+1/2-8)(1)=-9/2$ \ok.
 ```
 
-Counts on the shipped card: 58 problem-type entries, 123 worked examples (25 of them marked as quiz types), 36 ★, 21 ⚠, all 29 formulas of the sheet's Unit 4 page tagged at least once, 44,937 characters.
+Counts on the shipped card: 58 problem-type entries, 119 worked examples (23 of them marked as quiz types), 36 ★, 20 ⚠, all 29 formulas of the sheet's Unit 4 page tagged at least once, 44,928 characters.
 
 ### Sources, and what each was good for
 
