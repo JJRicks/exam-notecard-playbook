@@ -277,7 +277,7 @@ Unchanged from the 3.0 pt variant, with three differences.
 
 Pictures came from the lesson pages the user had studied, one per concept: a crowd crossing a lobby past a coffee stand (base current), a doorbell button (a switch decides when, the supply provides how much), water hammer (flyback), weighing a squirming cat (swamping), a waterfall (MOSFET saturation), a siphon (weak logic level), a sink with a tap and a drain (CMOS). Reusing theirs beats inventing new ones.
 
-Counts on the delivered card: 49,824 characters, 10,142 words, 65 topics, 66 marked examples (36 homework, 17 review, 11 lab), 17 "When:" cues, 13 ★, 16 ⚠, 37 sheet tags.
+Counts on the delivered card: 49,864 characters, 10,151 words, 65 topics, 66 marked examples (36 homework, 17 review, 11 lab), 17 "When:" cues, 14 ★, 16 ⚠, 37 sheet tags.
 
 ### Conventions, and what to do when sources disagree
 
@@ -320,3 +320,12 @@ They also raised: a tag whose words were the homework's abbreviation and not the
 Not settled by any source: which saturation voltage the instructor's key uses for two homework problems, and whether the reference resistor's current counts the rectifier's diode drop (456 or 474 µA). Both are on the card and in the hand-over message.
 
 The lesson for the next card is the one from Unit 3, again: the numbers were right, and the conditions, the cues and the edge cases were where the faults were.
+
+### Checked against a practice quiz (2026-12-14, after hand-over)
+
+The user then asked how much of an extra-credit review quiz the card covered: 10 multiple-choice questions, 18 points, circuits as pictures in a browser-printed PDF (render the pages; the text layer has only the wording). Nine questions had their method and a worked example on the card: base and collector currents and V_out of npn and pnp switches, the ohmic drain current of a low-side switch, a follower's r_e and Z_in(base), a swamped amplifier's I_E and gain. The tenth asked for the minimum output of an adjustable regulator (op-amp, n-channel pass transistor, a 500 Ω trim pot between the two divider resistors). The card had the divider formula but not where the pot goes.
+
+Every wrong choice was a specific slip: no 0.7 V, the square law where the ohmic equation applies, r′e dropped, the unbypassed resistor ignored. One was a homework answer printed on the card (23 µA, from a different circuit), so the card's numbers are for method, not for matching. The report gave coverage per question and left the answers out, so the quiz could still serve as a dry run with the card.
+
+The gap was closed with one ★ after the formula in section 5, "Pot in the divider: lowest V_out with all of it in R_bot, highest with all in R_top", paid for by five wording-only trims in the same section: "simply", "just", "drives … up or down" → "adjusts", "itself receives" → "gets", "(feedback R)/(grounded R)" → "feedback/grounded". Section 5 kept its 41 lines, and every word outside it is where it was (word boxes compared line by line). It took the trims to do it: section 5's last line was 69% full, but with the star alone TeX set 42 looser lines rather than 41 tight ones. Two sets of trims of the same length gave different results, so try each set (`tools/try_edits.py`).
+

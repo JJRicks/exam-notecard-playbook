@@ -387,10 +387,10 @@ The 3.0 pt variant's settings, unchanged (3.0 pt, 127 lines, scripts 0.745). A c
 
 | Item | Math 3.0 pt variant | ECEN 350 |
 |---|---|---|
-| Characters (pdftotext, with spaces) | 51,367 | 49,824 |
+| Characters (pdftotext, with spaces) | 51,367 | 49,864 |
 | Subscripts | Fira Math italic | Bell, upright |
 | Lines touching the next line at 1200 DPI | 84 | 6 |
-| Within 1, 2, 3 px | 150, 282, 594 | 12, 28, 69 |
+| Within 1, 2, 3 px | 150, 282, 594 | 12, 28, 70 |
 
 ### Subscripts in the text face
 

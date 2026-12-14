@@ -61,7 +61,7 @@ Neither size has been seen in print.
 | Sheet tags | Sheet number plus the item's own heading words: `S2 Darlington`. The sheets are Word files of pictures; no page positions could be trusted |
 | Examples | Marked by source: **Ex HW** (homework, real numbers), **Ex R** (review slides), **Ex Lab** (lab or project) |
 | Fold | By topic: front = BJT (sections 1 to 6), back = MOSFET, CMOS, project, decibels, toolkit. `tools/where.py` |
-| Capacity | 49,824 characters, 10,142 words, 65 topics, 66 marked examples |
+| Capacity | 49,864 characters, 10,151 words, 65 topics, 66 marked examples |
 | Lines touching the next line at 1200 DPI | 6 (the Math 3.0 pt card: 84; the printed Unit 3 card: 92) |
 | Column rules | On the gap centres, 0.52 to 0.60 pt clear of the text on both sides. On every earlier solid card they sit up to 1.2 pt to the left, on the line ends (rule 30) |
 
@@ -115,6 +115,7 @@ From the ECEN 350 card (a new course):
 32. **Print the digits that reproduce the result.** `0.2/0.0644 = 3.10` is 3.106 on a calculator; the card meant 0.06444. `4.50 Ω, so the closest value is 4.7 Ω` cannot be decided from 4.50, which is midway; it is 4.501. A reader checks a card by redoing a line.
 33. **Key a "When:" on the task or the quantity, never on a word.** "The words driver, switch or saturates" also matched problems where β is given, and "a small V_out" sent high-side switches, whose output sits near the supply, to the wrong equation. Rule 20 again: both readers found misrouting cues.
 34. **Use the symbol the tagged sheet uses, and say so when the sheet's own picture misleads.** The card wrote θ_JA where Sheet 1 prints R_θJA, and called the tail current I_T where Sheet 2's drawing labels it I_E, beside a formula in which I_E must be half of it.
+35. **Test the card against any practice quiz the user has.** After hand-over the user asked how much of an extra-credit review quiz the card covered. Of ten questions, nine had their method and a worked example on the card; the tenth exposed the one gap (a potentiometer in a regulator's divider), closed the same day. See [docs/content.md](docs/content.md).
 
 ## What's here
 

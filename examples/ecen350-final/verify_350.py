@@ -374,5 +374,17 @@ show('stage 1 unloaded gain', -3900 / r1); show('stage 1 with 150 ohm hung on it
 show('follower Zin(base) with beta 110', 110 * (12.5 + 317.647))
 show('Zin: smallest branch', 560); show('R1||R2', par(3300, 560))
 
+# ------------------------------------------------------------------ added 2026-12-14 after checking the card against a practice quiz
+sec('Pot in a regulator divider (section 5 star)')
+# Card: "Pot in the divider: lowest Vout with all of it in R_bot, highest with all in R_top."
+# Generic numbers (not the quiz's): Vref 2.5 V, fixed R_top 10k, fixed R_bot 10k, a 1k pot between them, wiper on the - input.
+Vref, Rt, Rb, P = 2.5, 10e3, 10e3, 1e3
+splits = [P * k / 100 for k in range(101)]                       # the part of the pot on the ground side of the wiper
+vouts = [Vref * (1 + (Rt + P - x) / (Rb + x)) for x in splits]
+show('all of the pot in R_bot', vouts[-1], 'V'); show('all of the pot in R_top', vouts[0], 'V')
+CHK('lowest Vout is the all-in-R_bot end', min(vouts) - vouts[-1], 0, 0)
+CHK('highest Vout is the all-in-R_top end', max(vouts) - vouts[0], 0, 0)
+CHK('Vout falls steadily as the wiper moves toward V_out', sum(1 for i in range(100) if vouts[i + 1] < vouts[i]), 100, 100)
+
 print('\n%d checks failed: %s' % (len(FAIL), FAIL) if FAIL else '\nALL CHECKS PASS')
 sys.exit(1 if FAIL else 0)
