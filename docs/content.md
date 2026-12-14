@@ -246,3 +246,77 @@ No statement was mathematically wrong and every picture was safe for signs. It r
 It also pointed at something outside the rewrite: Lesson 28 asks for "the moment of inertia I_y about the x-axis" and its key is `I_y`. The variant now ends L28 with "A question may say 'I_y about the x-axis' (the lesson does): go by the symbol, I_y uses x²", paid for by trimming three of the new phrases in the same section. The 3.2 pt card does not have this line.
 
 The lesson: a "When:" is a classifier. Test each cue against the problems it must NOT catch, on the card and in the quizzes, and not only against its own examples. Three of the four bad cues matched a problem from a later lesson.
+
+## ECEN 350 final exam (2026-12-14): a circuits course
+
+### What the user asked for
+
+"Last one this semester!!" with three files (the instructor's `Final Exam Review.pptx` and two equation sheets as `.docx`) and "every learning homework for this class since october 24th". Mid-build: "most of the homework assignments should have solutions and shortcuts and whatnot in our learning webpages". No word on size or structure, so the 3.0 pt variant's structure was used: what it is, **When:**, **How:**, examples.
+
+### The brief came from the instructor's review deck
+
+Slide 5 of the deck: 27 multiple-choice questions on paper; material after the midterm, "which started with Bipolar Junction Transistors and includes the homework assignments and labs after the midterm along with the Power Supply Project"; a personal calculator; a 3 × 5 note card; both equation sheets "included at the end of the test"; and "If you understand how to do the HWs, along with lab concepts, you should do well on this test." That one slide settled the calculator question (numeric answers, no by-hand tricks), the scope (labs and project too, which the user had not named) and the tagging (two sheets to point at).
+
+### Sources, and what each was good for
+
+| Source | Use |
+|---|---|
+| Review deck (`.pptx`, 41 slides) | The brief. Five worked MOSFET examples, 18 "test" questions with answers, latch-up and ESD. Its slides 6 to 9 are the instructor's own screenshots of Equation Sheet 2: the only faithful view of that sheet |
+| Equation Sheets 1 and 2 (`.docx`) | Tags. 11 and 7 pictures with a few typed lines between them: read the pictures |
+| Ten homework assignments (PDF and `.docx`) | Every problem became an example. The files were the blank assignments: no answers in them |
+| Twelve lesson pages (HTML, 800 KB each, AI-written, the user's "learning webpages") | Answer keys for the homework, the shortcuts, and the pictures the user had already learned from. One homework (BJT Calculations) existed only as its lesson page |
+| Four lab reports and the project hand-out, with the user's own answers | Lab concepts. The user's discussion answers are in their words: the blink rate "components", why a 3.3 V pin cannot switch a 12 V high-side gate, the junction temperature with no current limit |
+
+### Entry structure
+
+Unchanged from the 3.0 pt variant, with three differences.
+
+- **Examples carry their source**: `\exh` (Ex HW), `\exr` (Ex R, review slides), `\exl` (Ex Lab). The instructor said the homework and lab concepts predict the test, so the mark says how much weight an example deserves.
+- **A formula sits beside its tag.** These formulas are short (`A_v = −r_c/(r'e + r_e)`), the exam is timed multiple choice, and flipping to the sheet costs more than the eight characters. The tag still tells where it is; the card adds what the sheet does not: the solved-backwards forms (`β = 2I_D/(V_GS − V_T)²`, `V_GS = V_T + √(2I_D/β)`, `R_DS(on) ≈ 1/[β(V_GS − V_T)]`).
+- **Trends as shortcuts.** Multiple-choice questions ask "what happens if": a bigger load resistance raises the gain, removing the bypass capacitor collapses it, twice the tail current doubles a differential gain, 5 V to 3.3 V leaves 44% of the dynamic power.
+
+Pictures came from the lesson pages the user had studied, one per concept: a crowd crossing a lobby past a coffee stand (base current), a doorbell button (a switch decides when, the supply provides how much), water hammer (flyback), weighing a squirming cat (swamping), a waterfall (MOSFET saturation), a siphon (weak logic level), a sink with a tap and a drain (CMOS). Reusing theirs beats inventing new ones.
+
+Counts on the delivered card: 49,824 characters, 10,142 words, 65 topics, 66 marked examples (36 homework, 17 review, 11 lab), 17 "When:" cues, 13 ★, 16 ⚠, 37 sheet tags.
+
+### Conventions, and what to do when sources disagree
+
+The course's rules are on its sheets and in its homework wording: `V_BE = 0.7 V`, `I_C ≈ I_E`, `r'e = 25 mV/I_E`, "simplified analysis", plain β where the exact formula has β + 1, `0.66 V/R` for the current limit, MOSFETs by "Sah's equations". The lesson pages follow them, with one exception that mattered: the lesson drew BJT saturation at 0.2 V and called a homework answer of `V_CE = 0.22 V` "active (just barely)"; Equation Sheet 2 says saturation is `V_CE ≤ 0.3 V`. The sheet is attached to the test, so the card names the region by the sheet's 0.3 V, gives `V_out` as computed (0.220 V), prints what the answer becomes if a question fixes the saturation voltage, and names the 0.2 V rule beside the example. The hand-over message tells the user to check the graded homework: no instructor key for that assignment was among the sources.
+
+### Source errors found
+
+- Review slide 18 computes a MOSFET's power as 59.2 µW. It is 5.94 mW: the slide squared 2.375 mA where the current is 23.75 mA.
+- The LED and relay homework says "White LED model" and "2N3904" in the part about the green LED and the 2N3906, and calls the relay figure Figure 5 (it is Figure 4). The lesson page had flagged these.
+- The same MOSFET is "AOTFL296L" in MOSFET HW 3 and "AOTF296L" in the project parts list, with 45 °C/W at 25 °C in one and 62.5 °C/W at 50 °C in the other. Each example uses its own problem's numbers.
+- Sheet 2 writes the thermal voltage and the MOSFET threshold with the same symbol, `V_T`. The card warns about it.
+- Sheet 2's differential-amplifier drawing labels the tail current source `I_E`, beside `A_V = R_C/2r'e` and `r'e = V_T/I_E`. The homework wants half the tail in `r'e` (it asks for the tail, then one side, then `r'e`). The whole tail gives 321.7 where the answer is 160.8. The card warns about it.
+
+### What the second readers found
+
+Two readers worked in parallel on the frozen text, each with the homework pages as images, the sheet pictures, the review deck, the compiled PDF and a macro glossary, and without the author's notes or check script. Front (legend and sections 1 to 6): 37 examples re-derived, 18 tags, 11 review answers, 43 minutes. Back (sections 7 to 12): 25 examples (about 120 printed numbers), 18 tags, 31 minutes. **Neither found a wrong final answer**, and every homework hint range was met. What they did find:
+
+| Kind | Card said | Fixed to |
+|---|---|---|
+| Rule, examples and shortcut disagree | Saturation: "`V_CE` stays at the saturation value". One example then printed the unpinned 0.220 V under the word SATURATION, the next pinned its output with 0.2 V, and a star tested against "what the load allows", which read as `V_CC/R` calls the first example active | Region by the sheet's 0.3 V; `V_out` is the computed value unless a question fixes `V_CE(sat)`; both pinned values printed; star: saturated when `βI_B ≥ (V_CC − 0.3 V)/R_2` |
+| "When:" keyed on words | "the words driver, switch, turns on or saturates: use `β_min` and `V_CE = 0`", which also matches analysis problems where β is given | "you must CHOOSE the resistors so that a BJT switch surely saturates … Resistors and β GIVEN: Which region?" |
+| "When:" keyed on the wrong quantity | "a switch that is ON, with a small `V_out` or `V_DS` given: the ohmic equation". A high-side switch has `V_out` near the supply | "only a small voltage ACROSS it (low side `V_DS = V_out`; high side `V_SD = V_DD − V_out`), less than the overdrive" |
+| "When:" lost an order | "forward and reverse = active". The review offers both "Forward, Reverse" and "Reverse, Forward" | "BE first, then CB: forward, reverse = active" |
+| The sheet's own picture misleads | `I_E = I_T/2` with no warning, while Sheet 2 labels the tail source `I_E` | ⚠ added: the whole tail would give 321.7 (50.1 dB), not 160.8 |
+| Two recipes, no rule for choosing | `R_DS(on)` from the full ohmic equation in one example and from `1/[β(V_GS − V_T)]` in the next. The estimate (6.25 Ω) falls outside the homework's own range (6.3 to 6.6 Ω) | `V_DS` given: the full equation. Not given: the estimate, which reads a few percent low |
+| Rounding rule without its exception | "resistor to the closest value" beside a window of 17.8k to 88k. The closest value to 88k is 91k, which breaks the limit | "a limit rounds INTO its window": any 5% value from 18k to 82k |
+| Condition missing | Differential gain `R_C/(2r'e)` (the no-load case); CMOS widths (only for `µn/µp = 2`); rectifier peaks (2nd approximation only); mirror current from "the whole supply span" (the resistor must run rail to rail); follower `Z_in` (it was `Z_in(base)`) | Each carries its condition; the CMOS rule is given for any ratio and any number of inputs |
+| Says more than the source | Latch-up: a pin above the supply or below ground "can turn Q1 on". The slide's Q1 turns on only for a pin above `V_DD` | "can trigger it: Q1 turns on, which turns Q2 on" |
+| Which input does it | pnp switch: "off: 0.0 V; on: within 0.3 V of 5 V", two topics after "pin LOW = on". In the review's circuit 0 V in is OFF | The input source's position and "0 V in = OFF" added |
+| Two numbers under one name | "amplifier 1: … 239" beside its answer, −232.6 | "amplifier 1 with `R_L` removed: 239 (232.6 with its 100k load)" |
+| Ranges that contradict each other through the card's own formula | α "0.95 to 0.99" with β "50 to 400" | α 0.98 to 0.998 for β 50 to 400 |
+| Sign | "`V_BC ≥ 0.4 V`, which is … `V_EC ≤ 0.3 V` for a pnp" | The npn and pnp conditions separated |
+| Symbol differs from the tagged sheet | `T_J = T_A + Pθ_JA`. Sheet 1 prints `R_θJA` | `R_θJA` |
+| Digits do not reproduce | `0.2/0.0644 = 3.10`; `19.64 V × 0.140 A = 2.76 W`; `(2.204 − 0.7)/680 = 2.212 mA`; `R_5 = 4.50 Ω`, "so the closest is 4.7 Ω" | 0.06444; 0.1404 A; 2.2038 V and 2.2115 mA; 4.501 Ω (4.3 Ω is 0.002 Ω farther) |
+| Where a part connects | "the LED can light only when the input exceeds…". The LED string hangs from `V_filtered` | `V_filtered`, with the hand-out's 13 to 14 V window |
+| Template | Column rules up to 1.2 pt left of their gaps, on the line ends | Fixed in the template (typesetting.md); `tools/rule_check.py` |
+
+They also raised: a tag whose words were the homework's abbreviation and not the sheet's heading ("VDB", now "Voltage Divider Bias"); designators that differ between a figure and the sheet (R3 and R4 against `R_C` and `R_E`); and 20 things in the sources that the card did not carry, among them the instructor's own terms "linear region" and "circuit saturation", the hand-out's part designators, the stocked capacitor values and the percent-error formula. Most went in. The room came from Thevenin's theorem, the resistor color code and a list of typical values.
+
+Not settled by any source: which saturation voltage the instructor's key uses for two homework problems, and whether the reference resistor's current counts the rectifier's diode drop (456 or 474 µA). Both are on the card and in the hand-over message.
+
+The lesson for the next card is the one from Unit 3, again: the numbers were right, and the conditions, the cues and the edge cases were where the faults were.

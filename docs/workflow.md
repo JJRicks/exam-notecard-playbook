@@ -138,6 +138,7 @@ out=$(mktemp -d)
 tectonic -X compile --keep-logs --outdir "$out" Unit4_Notecard_6x5.tex
 grep -c Overfull "$out"/*.log; grep "Missing character" "$out"/*.log | sort -u
 python3 tools/solid_stats.py "$out"/Unit4_Notecard_6x5.pdf --pitch=3.1289
+python3 tools/rule_check.py "$out"/Unit4_Notecard_6x5.pdf                  # column rules on their gap centres, clear of the text
 ```
 
 **Fit** with the two knobs, not by hand-tuning spacing:
@@ -150,7 +151,7 @@ Column 4 must show at least `\stamplines` lines free. One more line per column i
 
 **Proof**, all four passes:
 
-1. Layout: `tools/solid_tiles.sh card.pdf tiles` and view all 20 tiles. Repeat after any change that moves line breaks.
+1. Layout: `tools/solid_tiles.sh card.pdf tiles` and view all 20 tiles. Repeat after any change that moves line breaks. Then `tools/rule_ink.py card.pdf` on the final build: no ink may touch a rule. A rule lying on the line ends looks like a column edge in a tile; it went unseen on four cards (2026-12-14).
 2. Text: `pdftotext -x $((c*108)) -y 0 -W 108 -H 360 -r 72 -layout card.pdf -` for c = 0 to 3, and read it. First letters at the crop edge can go missing in the dump; that is the crop, not the card.
 3. Math: the sympy script, again, against what was actually typed.
 4. A second reader. Hand the finished `.tex` to a fresh agent with a macro glossary and ask it to re-derive every example and check every tag against the rendered sheet, without telling it what you found. Start it as soon as the text is complete: on Unit 3 it took 32 minutes, longer than everything else left to do, so the card was handed over with the review still running and corrected a few minutes later. Freeze the text first, or tell the reviewer to quote what it flags, because line numbers move while you keep fitting.
@@ -218,3 +219,23 @@ A revision of a finished card, not a new one. Most of the time went to the fit a
 5. **Proof.** `tools/srcdiff.py old.tex new.tex` to confirm that only explanations changed; the sympy script again; `solid_collisions.sh`; all 20 tiles at 750 DPI (`tools/solid_tiles.sh card.pdf tiles 750`).
 6. **A second reader, on the diff only.** Give it both sources and the `srcdiff.py` output. Ask about each changed statement: correct as written, true always, and does each "When:" send a student to the method the card's own example uses (checked against the quiz questions too). It took about 14 minutes and found four cues that also matched a problem from another lesson. Findings are in [content.md](content.md).
 7. **Deliver** the three PDFs beside the 3.2 pt ones, built in place, and say which file is which.
+
+## ECEN 350 final card: what differed (2026-12-14)
+
+A new course, new kinds of source file, the same layout. In the order things happened:
+
+1. **Brief.** No topic list was given. `tools/ooxml_text.py "Final Exam Review.pptx"` showed slide 5, which states the format, what is allowed and the scope. The scope included labs and a project the user had not named; they went on the card and the hand-over said so.
+2. **Sheets.** Word files. `ooxml_text.py` gave the typed lines and the order of the pictures; the pictures (`unzip` the `.docx`, `word/media/`) gave the rest. `qlmanage -t` renders page 1 only and drops every equation. Opening Word by script was not tried: the user had Word open on another document.
+3. **Homework.** Ten assignments, 33 pages, rendered at 100 DPI and read as images because every circuit is a picture. Solve each problem while reading it and write the solutions to a notes file at once: the context was already large.
+4. **Lesson pages.** `tools/html_text.py` strips an 800 KB page to about 30 KB. Read each page's last 60 lines first (cheat sheet, common mistakes, answer key): together they confirmed every homework answer. Five helpers then mined the bodies in parallel for shortcuts, analogies and self-check questions (14 to 19 minutes each). Their notes were 30 to 40 KB per lesson, as long as the lessons; a cap of 8 KB per lesson, shortcuts and cues first, would have served better.
+5. **Labs.** `pdftotext` for the reports, the schematics as images. The user's discussion answers went on the card nearly as written.
+6. **Verify before writing.** `examples/ecen350-final/verify_350.py`: plain Python, 73 range and answer-key checks, every hint range from the homework asserted.
+7. **Notation swatch.** Two small test files settled subscripts, the r′e macro and the tags before any card text was typed.
+8. **Write, measure, fill.** The first complete draft left 51 of 508 lines free. They went to trends, a diode refresher, the lab's own −3 dB points, and "why" sentences. The readers' corrections then cost lines, paid for by dropping Thevenin's theorem, the resistor color code and a list of typical values.
+9. **Fold by topic** with `tools/where.py`.
+10. **Proof.** All 20 tiles at 750 DPI; `solid_collisions.sh`; `short_lines.py`; two second readers in parallel, front and back, each given the homework images, the sheet pictures, the review text, the compiled PDF and a macro glossary, and told not to read the author's notes or check script. They took 31 and 43 minutes. A draft went to the user at the 65-minute mark, labelled as a draft, while they were still reading.
+11. **Apply the reviews** with `try_edits.py`, one reader's list at a time, adding a check to `verify_350.py` for every new number. Then all 20 tiles again.
+12. **Check the rules.** The front reader measured the PDF's drawing operators and found the column rules up to 1.2 pt left of their gaps. `tools/rule_check.py` now does that measurement in a second. The fix moved no word (11,423 word boxes compared).
+13. **Deliver** as usual: build in place, card first. Then `rule_check.py` on the delivered card, and the offsets on both sheets.
+
+Timing: the request came at 12:06; first complete draft 12:49; text frozen for the readers 12:51; draft PDFs to the user 13:04; back review applied 13:27 and front review 13:32; column rules moved and final PDFs built 13:41. About an hour and a half, of which the readers' 31 and 43 minutes ran alongside the filling and proofing.

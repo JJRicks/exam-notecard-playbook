@@ -380,3 +380,90 @@ The first draft of the new explanations was 8,200 characters for 6,100 character
 ### Untested
 
 - A 3.0 pt body and 2.05 pt scripts in print. In a 1200 DPI render both are crisp.
+
+## ECEN 350 final card (2026-12-14): circuits instead of calculus
+
+The 3.0 pt variant's settings, unchanged (3.0 pt, 127 lines, scripts 0.745). A circuits card has no integrals and hundreds of subscripted names, so the additions are all about subscripts. They live in `examples/ecen350-final/ECEN350_Final_Notecard_6x5.tex` under "ECEN 350 additions".
+
+| Item | Math 3.0 pt variant | ECEN 350 |
+|---|---|---|
+| Characters (pdftotext, with spaces) | 51,367 | 49,824 |
+| Subscripts | Fira Math italic | Bell, upright |
+| Lines touching the next line at 1200 DPI | 84 | 6 |
+| Within 1, 2, 3 px | 150, 282, 594 | 12, 28, 69 |
+
+### Subscripts in the text face
+
+Three ways of setting `V_BE`, `R_DS(on)` and `Z_in(base)` were set at 3.0 pt and viewed at 1200 DPI: Fira italic (TeX letterspaces each letter of a multi-letter subscript: wide and thin), Fira upright, and Bell upright. Bell was the narrowest and the sturdiest, so the active `_` now wraps its argument in `\mathrm`:
+
+```latex
+\renewcommand\subx[1]{\sb{\smash{\raise0.20em\hbox{$\scriptstyle\mathrm{#1}$}}}}
+```
+
+Greek inside a subscript still comes from Fira (`\theta_{JA}` prints θ with a Bell JA), because `\mathrm` remaps only letters and digits.
+
+### New macros
+
+| Macro | Prints | Note |
+|---|---|---|
+| `\rp`, `\rpn{2}` | r′e, r′e2 | The prime sits in a zero-width box so the subscript falls under it, as the equation sheet prints it |
+| `\Kp{n}` | K′n | Same construction |
+| `\Om` | Ω | Bell has no Greek: `\ensuremath{\Omega}` |
+| `\K` | k inside math | `2.7\K\pl100\K` = 2.7k ∥ 100k |
+| `\pl` | ∥ | "in parallel with", smashed |
+| `\exh`, `\exr`, `\exl` | *Ex* **HW**, *Ex* **R**, *Ex* **Lab** | `\Exh`, `\Exr`, `\Exl` are the same without the trailing space, for use inside parentheses |
+
+Three rules that cost a rebuild each:
+
+- **A macro that contains a subscript must call `\subx` itself.** `_` typed inside a `\newcommand` in the preamble is tokenized before the body makes it active, so it is TeX's native subscript: low, italic, and into the next line. The first `r'e` macro did this.
+- **No `\overline` and no `\bar`.** The rule lands on the line above and underlines it. Logic complements are written in words: NOT A.
+- **A section must not open with an unbreakable chunk after a long header.** `\hd{...}\pt{...} \sh{...}` left a header line with two stretched spaces. Open every section with a sentence, which also serves the "what this lesson is about" rule.
+
+### Why so few touches
+
+6 touching sites against 84: there are no integral signs, radicals over tall arguments or stacked limits. The touches that remain are the parentheses of subscripts such as `R_DS(on)`, which reach a little below the subscript.
+
+### Text extraction lies more on this card
+
+`pdftotext` dropped single letters and short words in the middle of lines ("stapled o the test", "a inear regulator"), not only at the crop edge. The tiles were right every time. Proof spelling on the tiles.
+
+### Splitting the fold
+
+`tools/where.py card.pdf card.tex` prints the column, line and length of every `\hd` section. The first full draft ended the BJT material at column 2 line 123 of 127. Moving the decibel section to the back and adding lines to the front put the first MOSFET header on column 3 line 1.
+
+### Untested
+
+- This card in print (3.0 pt, upright Bell subscripts at 2.24 pt).
+
+## Column rules: a units slip in the solid template (found 2026-12-14)
+
+The solid template drew its three rules in a `picture` with `\unitlength` 1pt, at positions computed from `432pt` and with a length of `360`. But 6 in is 433.62 TeX pt; 432 is its width in PDF points (see Units, at the top of this file). Every rule therefore landed at 72/72.27 of its place: 0.40 pt left of the first gap's centre, 0.81 pt left at the centre line, 1.21 pt left at the third gap, and 1.34 pt short of the top edge. The gap is 1.4 pt wide, so the third rule ran through the last character of column 3's full lines, 0.4 to 0.6 pt inside the text, and the centre rule lay on the ends of column 2's lines. A comma or a period at a line end vanished into the rule, and a final `1` could.
+
+Measured on the delivered PDFs with `tools/rule_ink.py` (2400 DPI, 12,000 pixel rows per page); "touch" is the number of pixel rows in which glyph ink meets the rule:
+
+| Card | Centre rule, touch on its left | Third rule, touch on its left and right |
+|---|---|---|
+| Unit 3 (3.3 pt), the printed one | 2,876 | 1,633 and 3,292 |
+| Final (3.2 pt) | 2,913 | 1,884 and 2,802 |
+| Final, 3.0 pt variant | 3,017 | 1,482 and 2,340 |
+| ECEN 350 before the fix | 3,198 | 1,592 and 2,892 |
+| ECEN 350 as delivered | 0 | 0 and 0 |
+
+The first rule had 0.19 pt of clearance and touched nothing on any card.
+
+The fix is four lines of the furniture block, now in `template/notecard-solid.tex` and `examples/ecen350-final/`:
+
+```latex
+\@tempdima=\dimexpr(\paperwidth-2\insetLR-3\dimexpr\colgap\relax)/4\relax   % column width
+\put(\strip@pt\@tempdimb,0){\line(0,1){\strip@pt\paperheight}}%
+\put(\strip@pt\dimexpr\paperwidth-\@tempdimb\relax,0){\line(0,1){\strip@pt\paperheight}}%
+\linethickness{0.35pt}\put(\strip@pt\dimexpr0.5\paperwidth\relax,0){\line(0,1){\strip@pt\paperheight}}
+```
+
+It moves no text: all 11,423 word boxes of the ECEN card (`pdftotext -bbox`) were identical before and after. Afterwards each hairline sits on its gap centre (107.80, 216.00, 324.20 PDF pt) with 0.59 to 0.60 pt of clearance on both sides, the centre rule has 0.52 pt, and the nearest ink at 2400 DPI is 0.36 pt away. On the letter sheet the centre rule now lies exactly under the centre marks (306.0 pt); before, it was 0.8 pt to their left.
+
+Why it went unseen: in a tile the rule hugs the right edge of a column and reads as that column's border. Twenty tiles per build were read on four cards. The printed Unit 3 card had it, and the user called that layout "perfect in every way", so at 1200 DPI it did not get in the way of reading. The front second reader found it by reading the line-drawing operators of the PDF. `tools/rule_check.py` makes the same measurement from word boxes in a second and exits non-zero when text reaches a rule.
+
+Left alone: the pitch formula, `(360pt - 1em)/(nlines - 1)`, has the same slip (5 in is 361.35 TeX pt), so the text block ends 1.35 pt above the bottom edge. That is harmless, and every pitch and collision count in this file was measured with it. Using `\paperheight` there would give each line 0.011 pt more; if you change it, pass the new pitch to `solid_stats.py` and count collisions again.
+
+The cards under `examples/unit3`, `examples/final` and `examples/final-3pt` are the delivered files and keep the old block.

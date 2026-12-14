@@ -42,14 +42,17 @@
 
 % ---------- page furniture: hairline column rules; the centre one (fold / cut line) a little heavier ----------
 % Solid black, not gray and not dashed: a gray hairline halftones into dots, and a dash beside a line end reads as | or 1.
+% Positions come from \paperwidth and \paperheight, never from "432pt" or "360pt": 6 in is 433.62 TeX pt (432 is its
+% size in PDF points), and rules computed from 432pt land up to 1.2 pt left of their gaps, on top of the line ends.
+% That was the case on every card before 2026-12-14. Check each build with tools/rule_check.py.
 \makeatletter
 \AddToShipoutPictureBG{\AtPageLowerLeft{\setlength\unitlength{1pt}%
   \linethickness{0.2pt}\color{black}%
-  \@tempdima=\dimexpr(432pt-2\insetLR-3\dimexpr\colgap\relax)/4\relax   % column width
+  \@tempdima=\dimexpr(\paperwidth-2\insetLR-3\dimexpr\colgap\relax)/4\relax   % column width
   \@tempdimb=\dimexpr\insetLR+\@tempdima+0.5\dimexpr\colgap\relax\relax    % centre of the first gap
-  \put(\strip@pt\@tempdimb,0){\line(0,1){360}}%
-  \put(\strip@pt\dimexpr432pt-\@tempdimb\relax,0){\line(0,1){360}}%
-  \linethickness{0.35pt}\put(216,0){\line(0,1){360}}}}
+  \put(\strip@pt\@tempdimb,0){\line(0,1){\strip@pt\paperheight}}%
+  \put(\strip@pt\dimexpr\paperwidth-\@tempdimb\relax,0){\line(0,1){\strip@pt\paperheight}}%
+  \linethickness{0.35pt}\put(\strip@pt\dimexpr0.5\paperwidth\relax,0){\line(0,1){\strip@pt\paperheight}}}}
 \makeatother
 
 % ---------- spacing: every line exactly one pitch, nothing stretches ----------
@@ -110,6 +113,13 @@
 \newcommand\xb{\bar x}
 \newcommand\yb{\bar y}
 \newcommand\zb{\bar z}
+
+% ---------- optional: circuits courses (uncomment; examples/ecen350-final is a whole card built this way) ----------
+% \renewcommand\subx[1]{\sb{\smash{\raise0.20em\hbox{$\scriptstyle\mathrm{#1}$}}}}  % subscripts upright, in the text face: V_BE, R_DS(on)
+% \newcommand\Om{\ensuremath{\Omega}}              % ohm (the text face has no Greek)
+% \newcommand\K{\mathrm{k}}                        % 2.7\K = 2.7 kilohm inside math
+% \newcommand\pl{\mathbin{\smash{\parallel}}}      % in parallel with
+% \newcommand\rp{r\hbox to0pt{$\pr$\hss}\subx{e}}  % r'e, prime above the subscript (a macro must call \subx itself: a typed _ here is not the active one)
 
 \begin{document}
 \fontsize{\bodysize}{\pitchpt}\selectfont

@@ -120,3 +120,34 @@ Any `Missing character` is silent in the PDF, so grep the log for it.
 | A text diff of the old and new PDFs was 127 KB of noise | `pdftotext` without `-layout` reads the four columns in a different order for each build | Diff the sources: `srcdiff.py old.tex new.tex` |
 | The layout check reported 52 moved words on an identical layout | Positions were compared after rounding to 0.01 pt | Compare with a tolerance; `same_layout.py` uses 0.05 pt |
 | The first collision count looked alarming: 118 on a card that looks clean | Integral signs, radicals and stacked limits touch their neighbours on every solid card | Compare with the printed Unit 3 card (92) and read the contact sheet |
+
+## ECEN 350 final card (2026-12-14)
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Sources are `.docx`, `.pptx` and `.html`; no pandoc, no LibreOffice | A different course | `tools/ooxml_text.py`, `tools/html_text.py`; pictures from the unzipped `word/media` or `ppt/media` |
+| An equation sheet's text dump is 1 KB for a 950 KB file | The sheet is pictures with a few typed lines | Read every picture; the dump only gives their order |
+| Quick Look thumbnail of the sheet shows "Average AC Power P = θ = 0" | Its Office renderer drops equations and moves floating pictures | Do not use it for content or positions. The instructor's deck had screenshots of one sheet |
+| Homework PDFs contain no answers | They are the blank assignments | Solve everything; the lesson pages' answer keys are the cross-check |
+| One homework has no file at all | It was only ever a lesson page | Take the statements, the values and the circuit from the lesson page's text and its drawing script |
+| Helpers' notes as long as the lessons they summarized | "Be exhaustive" with no cap | Cap the length and rank the sections |
+| `_\symup{BE}` raises "Missing \endgroup" | The active `_` takes one argument: `\symup` | `_{\symup{BE}}` |
+| A macro's subscript sits low and italic | `_` inside a preamble `\newcommand` is not the active one | Call `\subx{...}` in the macro |
+| A line of text looks underlined | `\overline` or `\bar` on the line below | Write NOT A |
+| Wide gaps on a header's line | A long header followed by a label and a tag that cannot break | Shorter header, and a sentence first |
+| The text dump has "the mitter", "a mall base" | `pdftotext` on overlapping line boxes | Tiles for spelling |
+| "Ex HW HW1:" | The marker already says HW | Name the assignment: "Ex HW amplifier 1:" |
+| A lesson page and the sheet give different saturation voltages | Textbook 0.2 V against the instructor's 0.3 V | The sheet attached to the test wins; say so on the card and to the user |
+| A review slide's answer is 100 times too small | The slide squared 2.375 mA for 23.75 mA | Recompute the instructor's examples as well |
+
+## Column rules and review, from the ECEN 350 card (2026-12-14)
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| A hairline runs through the last character of every full line in column 3; the centre rule sits on the ends of column 2's lines | Rule positions computed from `432pt`: 6 in is 433.62 TeX pt, and 432 is PDF points. Every solid card before 2026-12-14 | Positions from `\paperwidth` and `\paperheight` (fixed in the template). `tools/rule_check.py` on every build, `tools/rule_ink.py` on the last |
+| Twenty tiles read clean while a rule crossed the text | A rule on the line ends looks like the column's edge | Measure it. Do not rely on looking |
+| `solid_collisions.sh` stops because `same_layout.py` reports one moved word, on text that did not change | `pdftotext` dropped a letter in one of the two builds ("to" came out as "o") | Compare the word boxes yourself (`pdftotext -bbox`: same count, same positions), then run `collisions.py` on the parity render by hand |
+| One homework problem has three candidate answers on the card | Its rule, two examples and a shortcut each used a different saturation voltage | Work every edge case through each statement that touches it (README rule 31) |
+| A printed quotient does not come out on a calculator | The divisor was rounded for print after the result was computed | Print the digits that reproduce the result (README rule 32) |
+| A "When:" sends a problem to the wrong method | It was keyed on a word ("switch") or on a quantity that is small only in one topology | Key it on the task and on the voltage across the part (README rule 33) |
+| "Closest standard value" picks a resistor that breaks a limit | The number was the end of a window, not a target | A limit rounds into its window; say so beside the rule |
