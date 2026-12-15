@@ -1,6 +1,12 @@
 # Math 215 equation sheet map
 
-Tag format: page, then `L` or `R` for the column, then the formula's position from the top. Check this against the current sheet before relying on it. Pages 4 to 6 were used on the Unit 2 card. The Unit 3 tags (the `6U` block and all of page 7) were used on the Unit 3 card and checked against the rendered sheet on 2026-11-16. The Unit 4 tags on page 8 are still proposals.
+Tag format: page, then `L` or `R` for the column, then the formula's position from the top. Check this against the current sheet before relying on it. Pages 4 to 6 were used on the Unit 2 card. The Unit 3 tags (the `6U` block and all of page 7) were used on the Unit 3 card and checked against the rendered sheet on 2026-11-16. The page 8 tags were used on the final-exam card and checked against the rendered sheet on 2026-12-08.
+
+**The sheet changes.** The copy handed out for the final (`Math 215 Exam Allowed Equation Sheet-1.pdf`, created 2026-11-16) has the same pages 1 to 7 as the Exam 3 copy and a different page 8: the mass and moment formulas were added and the two `grad f` rows were dropped. Compare page by page before trusting this map:
+
+```bash
+for p in 1 2 3 4 5 6 7 8; do cmp -s <(pdftotext -f $p -l $p -layout old.pdf -) <(pdftotext -f $p -l $p -layout new.pdf -) || echo "page $p changed"; done
+```
 
 ## Page 1: trig identities (cite by name)
 
@@ -144,22 +150,35 @@ Full-width integral rows:
 
 7M8 has `g(x, y, z)` on the left and `f(r, θ, z)` on the right. 7M6 uses `e` and `f` as the z-limits, so `f` is a number there. 7M10 runs θ from α to β, φ from γ to ψ, ρ from a to b. 7M11 is printed in the order dφ dρ dθ, with φ innermost between `u₁(ρ, θ)` and `u₂(ρ, θ)`. 7L5 is two lines: `∇f = λ∇g` and `g = 0`.
 
-## Page 8: Unit 4
+## Page 8: Unit 4 (sheet dated 2026-11-16)
+
+Two columns under the heading "Unit 4 Equations". Count every row from the top of its column. The left column has three groups separated by gaps (mass and moments, cross-partials, line integrals); the count runs straight through them.
 
 | Tag | Formula | Tag | Formula |
 |---|---|---|---|
-| 8L1 | grad f, two variables | 8R1 | Green's theorem, circulation |
-| 8L2 | grad f, three variables | 8R2 | Green's theorem, flux |
-| 8L3 | Conservative test, 2D | 8R3 | div F, components |
-| 8L4 | Conservative test, 3D | 8R4 | div F = ∇ · F |
-| 8L5 | ∫ f ds | 8R5 | curl F, components |
-| 8L6 | ∫ F · T ds | 8R6 | curl F = ∇ × F |
-| 8L7 | ∫ F · dr in P, Q, R form | 8R7 | curl F, 2D |
-| 8L8 | ∫ F · N ds | 8R8 | div curl F = 0 |
-| 8L9 | ∮ F · T ds | 8R9 | Surface area |
-| 8L10 | Fundamental theorem for line integrals | 8R10 | ∬ f dS |
-| 8L11 | P_y = Q_x, P_z = R_x, Q_z = R_y | 8R11 | ∬ F · N dS |
-| | | 8R12 | Stokes' theorem |
-| | | 8R13 | Divergence theorem |
+| 8L1 | Mass m = ∬ ρ dA | 8R1 | ∮ F · T ds = ∮ F · dr (circulation) |
+| 8L2 | M_x = ∬ yρ (the sheet omits dA) | 8R2 | Fundamental theorem for line integrals |
+| 8L3 | M_y = ∬ xρ dA | 8R3 | P_y = Q_x, P_z = R_x, Q_z = R_y |
+| 8L4 | x̄ = M_y/m and ȳ = M_x/m (one row) | 8R4 | Green's theorem, circulation |
+| 8L5 | I_x = ∬ y²ρ dA | 8R5 | Green's theorem, flux |
+| 8L6 | I_y = ∬ x²ρ dA | 8R6 | div F, components |
+| 8L7 | I_0 = I_x + I_y | 8R7 | div F = ∇ · F |
+| 8L8 | ∂P/∂y = ∂Q/∂x (2D) | 8R8 | curl F, components |
+| 8L9 | The three cross-partial equalities (3D) | 8R9 | curl F = ∇ × F |
+| 8L10 | ∫ f ds | 8R10 | curl F = (Q_x − P_y)k, 2D |
+| 8L11 | ∫ F · T ds = ∫ F(r(t)) · r′(t) dt = ∫ F · dr | 8R11 | div curl F = 0 |
+| 8L12 | ∫ F · dr = ∫ P dx + Q dy + r dz | 8R12 | Surface area |
+| 8L13 | ∫ F · N ds = ∫ F(r(t)) · n(t) dt | 8R13 | ∬ f dS |
+| | | 8R14 | ∬ F · N dS |
+| | | 8R15 | Stokes' theorem |
+| | | 8R16 | Divergence theorem |
 
-8L7 prints a lowercase `r` where `R` is meant.
+Misprints and gaps on this page, all stated on the final-exam card:
+
+- 8L2 has no `dA`.
+- 8L12 prints a lowercase `r` where `R` is meant.
+- 8R14 has an unmatched opening bracket: `(F(r(u, v)) · (t_u × t_v) dA`.
+- 8L13 uses `n(t)` without defining it. It is `⟨y′(t), −x′(t)⟩`, the normal to the right of travel.
+- Not on the sheet at all: the 3D mass, moment and inertia formulas, the surface parametrizations, `t_u` and `t_v`, and `grad f` on this page (it is still at 6UR4 and 7L1).
+
+The 2026-03-13 copy used for Exam 3 had a different page 8: `grad f` (two rows) at the top of the left column, no mass or moment formulas, and the right column starting with Green's theorem. Its tags are not valid for the newer sheet.

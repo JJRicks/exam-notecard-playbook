@@ -94,3 +94,60 @@ Any `Missing character` is silent in the PDF, so grep the log for it.
 | The letter sheet seemed to show card text outside the crop marks | Misread an 80 DPI preview of very dense type | Check positions with `pdftotext -bbox`, not by eye |
 | A scripted edit left the file half changed | It did not: every replacement asserted its anchor count, and the file was written only at the end | Keep doing that |
 | `git push` and `gh pr create` to this repo were refused | On 2026-11-16 the session's permission check blocked them as outside communication the user had not asked for | Ask the user before pushing; when asked on Unit 3 they approved at once. Until they answer, commit on a branch and leave a `git bundle` in their notecard folder, since the scratchpad clone does not survive. Remove the bundle once the branch is pushed |
+
+## Final-exam card (2026-12-08)
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Every page 8 tag proposed in advance was wrong | The sheet was reissued with a new page 8 | Diff the new sheet against the old one page by page, then re-tag from the rendered page |
+| One word pushed to the right margin after a header, with a wide gap | The header was nearly a full line wide | Shorten the header. The underfull-box warning names the header's source line |
+| The check script reported two wrong values on the first run | They were "expected" values typed from memory as placeholders, not errors on the card | Never type a number that was not computed |
+| `'int' object has no attribute 'subs'` in the check script | A field component written as a bare `0` or `1` | `sp.sympify` every component inside the helper functions |
+| `solid_fit.sh` showed 0.3 lines blank in every column for text that was too long | The text had run on to a second page and only page 1 was measured | `solid_stats.py` now counts the lines on later pages |
+| `short_lines.py` listed hundreds of lines | It grouped words by their bottom edge, so scripts split each line | Group by line slot: `int(mid-height / pitch)` |
+| Lesson text reads `8ex y` for `8e^(x²y²)` | `pdftotext` loses nested exponents | Crop the problem: `pdftoppm -r 110 -f N -l N -x 0 -y 700 -W 935 -H 200` |
+| Study-notes PDF has sentences with holes in them | Its formulas are inline images (520 of them) | Render the pages at 100 DPI and read them as images |
+| `x'^2` would have set the exponent on the prime | The prime is a smashed box, not a superscript | `(x')^2` |
+| The reviewer could not be waited for without stalling | A second reader takes about half an hour | Start it as soon as the text is complete; do the layout proof, the print sheets and the playbook notes meanwhile |
+
+## 3.0 pt variant of the final card (2026-12-09)
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Stacked integral limits touch each other at 3.0 pt | Scripts held at 2.25 PDF pt are 0.82 of the body: the pair needs 1.15 em and the pitch is 0.944 em | `\scriptratio{0.745}` below 3.2 pt. Check with `solid_collisions.sh` and a 2400 DPI crop |
+| A 10-character rewording put the card on to a second page | TeX re-broke the paragraph. The section's last line was 79% full before and after | `try_edits.py` before every edit to a full card |
+| Four edit files were applied when only three had been tried together | The fourth was tried in the same command and its result was not read before applying | Read the try output, then apply exactly that set (`--apply` refuses a result that is not one clean page) |
+| A text diff of the old and new PDFs was 127 KB of noise | `pdftotext` without `-layout` reads the four columns in a different order for each build | Diff the sources: `srcdiff.py old.tex new.tex` |
+| The layout check reported 52 moved words on an identical layout | Positions were compared after rounding to 0.01 pt | Compare with a tolerance; `same_layout.py` uses 0.05 pt |
+| The first collision count looked alarming: 118 on a card that looks clean | Integral signs, radicals and stacked limits touch their neighbours on every solid card | Compare with the printed Unit 3 card (92) and read the contact sheet |
+
+## ECEN 350 final card (2026-12-14)
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Sources are `.docx`, `.pptx` and `.html`; no pandoc, no LibreOffice | A different course | `tools/ooxml_text.py`, `tools/html_text.py`; pictures from the unzipped `word/media` or `ppt/media` |
+| An equation sheet's text dump is 1 KB for a 950 KB file | The sheet is pictures with a few typed lines | Read every picture; the dump only gives their order |
+| Quick Look thumbnail of the sheet shows "Average AC Power P = θ = 0" | Its Office renderer drops equations and moves floating pictures | Do not use it for content or positions. The instructor's deck had screenshots of one sheet |
+| Homework PDFs contain no answers | They are the blank assignments | Solve everything; the lesson pages' answer keys are the cross-check |
+| One homework has no file at all | It was only ever a lesson page | Take the statements, the values and the circuit from the lesson page's text and its drawing script |
+| Helpers' notes as long as the lessons they summarized | "Be exhaustive" with no cap | Cap the length and rank the sections |
+| `_\symup{BE}` raises "Missing \endgroup" | The active `_` takes one argument: `\symup` | `_{\symup{BE}}` |
+| A macro's subscript sits low and italic | `_` inside a preamble `\newcommand` is not the active one | Call `\subx{...}` in the macro |
+| A line of text looks underlined | `\overline` or `\bar` on the line below | Write NOT A |
+| Wide gaps on a header's line | A long header followed by a label and a tag that cannot break | Shorter header, and a sentence first |
+| The text dump has "the mitter", "a mall base" | `pdftotext` on overlapping line boxes | Tiles for spelling |
+| "Ex HW HW1:" | The marker already says HW | Name the assignment: "Ex HW amplifier 1:" |
+| A lesson page and the sheet give different saturation voltages | Textbook 0.2 V against the instructor's 0.3 V | The sheet attached to the test wins; say so on the card and to the user |
+| A review slide's answer is 100 times too small | The slide squared 2.375 mA for 23.75 mA | Recompute the instructor's examples as well |
+
+## Column rules and review, from the ECEN 350 card (2026-12-14)
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| A hairline runs through the last character of every full line in column 3; the centre rule sits on the ends of column 2's lines | Rule positions computed from `432pt`: 6 in is 433.62 TeX pt, and 432 is PDF points. Every solid card before 2026-12-14 | Positions from `\paperwidth` and `\paperheight` (fixed in the template). `tools/rule_check.py` on every build, `tools/rule_ink.py` on the last |
+| Twenty tiles read clean while a rule crossed the text | A rule on the line ends looks like the column's edge | Measure it. Do not rely on looking |
+| `solid_collisions.sh` stops because `same_layout.py` reports one moved word, on text that did not change | `pdftotext` dropped a letter in one of the two builds ("to" came out as "o") | Compare the word boxes yourself (`pdftotext -bbox`: same count, same positions), then run `collisions.py` on the parity render by hand |
+| One homework problem has three candidate answers on the card | Its rule, two examples and a shortcut each used a different saturation voltage | Work every edge case through each statement that touches it (README rule 31) |
+| A printed quotient does not come out on a calculator | The divisor was rounded for print after the result was computed | Print the digits that reproduce the result (README rule 32) |
+| A "When:" sends a problem to the wrong method | It was keyed on a word ("switch") or on a quantity that is small only in one topology | Key it on the task and on the voltage across the part (README rule 33) |
+| "Closest standard value" picks a resistor that breaks a limit | The number was the end of a window, not a target | A limit rounds into its window; say so beside the rule |
